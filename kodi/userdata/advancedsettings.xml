@@ -8,7 +8,10 @@
   <gui>
     <algorithmdirtyregions>3</algorithmdirtyregions>
     <nofliptimeout>0</nofliptimeout>
+    <smartredraw>true</smartredraw>
   </gui>
   <network>
-    <curlclienttimeout>15</curlclienttimeout><curllowspeedtime>15</curllowspeedtime></network>
+    <curlclienttimeout>15</curlclienttimeout>
+    <curllowspeedtime>15</curllowspeedtime>
+  </network>
 </advancedsettings>
