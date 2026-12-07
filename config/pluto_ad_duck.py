@@ -132,7 +132,7 @@ def main():
 
             if in_break and not ducked:
                 saved_vol = int(cur_vol)
-                ducked_vol = max(5, int(round(saved_vol * 0.5)))
+                ducked_vol = max(5, int(round(saved_vol * 0.7)))
                 rpc.call("Application.SetVolume", {"volume": ducked_vol})
                 ducked = True
             elif not in_break and ducked:
