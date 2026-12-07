@@ -1,24 +1,10 @@
 #!/usr/bin/env python3
-"""
-Ultra-lightweight Pluto TV break/loop volume ducker (-50% during Pluto breaks).
-Fixed Kodi JSON-RPC framing + exact Pluto TV OandO / ad_bumper / animation_dots markers.
-"""
 import json, re, socket, ssl, time, urllib.request
 
 M3U_PATH = "/storage/.kodi/userdata/canais_brasil_ativos.m3u"
 AD_MARKERS = (
-    "pluto_tv_oando",
-    "pluto_tv_o_and_o",
-    "ad_bumper",
-    "adbumper",
-    "animation_dots",
-    "bumper",
-    "_ad/",
-    "_ad%",
-    "/ad/",
-    "creative",
-    "slate",
-    "promo",
+    "pluto_tv_oando", "pluto_tv_o_and_o", "ad_bumper", "adbumper",
+    "animation_dots", "bumper", "_ad/", "_ad%", "/ad/", "creative", "slate", "promo",
 )
 
 ctx = ssl.create_default_context()
@@ -34,32 +20,57 @@ def load_pluto_map():
                 u = lines[i + 1].strip()
                 m = re.search(r"plu-([0-9a-f]{24})", u)
                 if m:
-                    name = l.rsplit(",", 1)[-1].strip().lower()
-                    pmap[name] = (m.group(1), u)
+                    pmap[l.rsplit(",", 1)[-1].strip().lower()] = (m.group(1), u)
     except Exception:
         pass
     return pmap
 
-def kodi_rpc(method, params=None):
-    s = socket.create_connection(("127.0.0.1", 9090), timeout=2)
-    try:
-        req = {"jsonrpc": "2.0", "id": 1, "method": method}
-        if params is not None:
-            req["params"] = params
-        s.sendall(json.dumps(req).encode())
-        buf = ""
-        while True:
-            c = s.recv(8192)
-            if not c:
-                break
-            buf += c.decode("utf-8", "ignore")
+class KodiRPC:
+    def __init__(self):
+        self.s = None
+        self.rid = 1
+
+    def close(self):
+        if self.s:
+            try: self.s.close()
+            except Exception: pass
+            self.s = None
+
+    def call(self, method, params=None):
+        for _ in range(2):
             try:
-                return json.loads(buf)
-            except json.JSONDecodeError:
-                continue
+                if self.s is None:
+                    self.s = socket.create_connection(("127.0.0.1", 9090), timeout=2.5)
+                self.rid += 1
+                req = {"jsonrpc": "2.0", "id": self.rid, "method": method}
+                if params is not None:
+                    req["params"] = params
+                self.s.sendall(json.dumps(req).encode())
+                dec = json.JSONDecoder()
+                buf = ""
+                end_t = time.time() + 2.5
+                while time.time() < end_t:
+                    c = self.s.recv(8192)
+                    if not c:
+                        raise ConnectionError("closed")
+                    buf += c.decode("utf-8", "ignore")
+                    idx = 0
+                    while idx < len(buf):
+                        while idx < len(buf) and buf[idx].isspace():
+                            idx += 1
+                        if idx >= len(buf):
+                            break
+                        try:
+                            obj, end = dec.raw_decode(buf, idx)
+                            idx = end
+                            if obj.get("id") == self.rid:
+                                return obj
+                        except json.JSONDecodeError:
+                            break
+                    buf = buf[idx:]
+            except Exception:
+                self.close()
         return {}
-    finally:
-        s.close()
 
 def get_variant_url(master_url):
     req = urllib.request.Request(master_url, headers={"User-Agent": "Kodi/21.0"})
@@ -77,38 +88,31 @@ def is_pluto_break(variant_url):
     with urllib.request.urlopen(req, timeout=4, context=ctx) as r:
         media = r.read(16384).decode("utf-8", "ignore")
     segs = [l.strip().lower() for l in media.splitlines() if l.strip() and not l.startswith("#")]
-    if not segs:
-        return False
-    # Check first 2 segments (closest to live playback position)
-    return any(any(m in u for m in AD_MARKERS) for u in segs[:2])
+    return bool(segs) and any(any(m in u for m in AD_MARKERS) for u in segs[:2])
 
 def main():
     pluto_map = load_pluto_map()
-    ducked = False
-    saved_vol = None
-    ducked_vol = None
-    cached_cid = None
-    cached_variant = None
-    variant_ts = 0
+    rpc = KodiRPC()
+    ducked, saved_vol, ducked_vol = False, None, None
+    cached_cid, cached_variant, variant_ts = None, None, 0
 
     while True:
         time.sleep(5)
         try:
-            players = kodi_rpc("Player.GetActivePlayers").get("result", [])
+            players = rpc.call("Player.GetActivePlayers").get("result", [])
             vid = next((p["playerid"] for p in players if p.get("type") == "video"), None)
             if vid is None:
                 if ducked and saved_vol is not None:
-                    kodi_rpc("Application.SetVolume", {"volume": saved_vol})
+                    rpc.call("Application.SetVolume", {"volume": saved_vol})
                 ducked, saved_vol, ducked_vol = False, None, None
                 continue
 
-            item = kodi_rpc("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
+            item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
             ch_name = (item.get("channel") or item.get("label") or "").strip().lower()
             entry = pluto_map.get(ch_name)
-
             if not entry:
                 if ducked and saved_vol is not None:
-                    kodi_rpc("Application.SetVolume", {"volume": saved_vol})
+                    rpc.call("Application.SetVolume", {"volume": saved_vol})
                 ducked, saved_vol, ducked_vol = False, None, None
                 continue
 
@@ -122,21 +126,22 @@ def main():
                 continue
 
             in_break = is_pluto_break(cached_variant)
-            cur_vol = kodi_rpc("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume")
+            cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume")
             if cur_vol is None:
                 continue
 
             if in_break and not ducked:
                 saved_vol = int(cur_vol)
                 ducked_vol = max(5, int(round(saved_vol * 0.5)))
-                kodi_rpc("Application.SetVolume", {"volume": ducked_vol})
+                rpc.call("Application.SetVolume", {"volume": ducked_vol})
                 ducked = True
             elif not in_break and ducked:
                 if saved_vol is not None and abs(int(cur_vol) - int(ducked_vol or 0)) <= 5:
-                    kodi_rpc("Application.SetVolume", {"volume": saved_vol})
+                    rpc.call("Application.SetVolume", {"volume": saved_vol})
                 ducked, saved_vol, ducked_vol = False, None, None
         except Exception:
             cached_variant = None
+            rpc.close()
 
 if __name__ == "__main__":
     main()
