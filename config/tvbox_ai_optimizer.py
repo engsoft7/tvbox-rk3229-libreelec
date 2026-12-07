@@ -2,6 +2,7 @@
 import json, os, re, socket, subprocess, time
 
 KODI_LOG = "/storage/.kodi/temp/kodi.log"
+LAST_FILE = "/storage/.kodi/userdata/last_channel_id.txt"
 
 def boost_kodi():
     try:
@@ -19,6 +20,16 @@ def get_mem_avail_mb():
     except Exception:
         pass
     return 500
+
+def wait_for_internet(max_wait=30):
+    for _ in range(max_wait):
+        try:
+            s = socket.create_connection(("1.1.1.1", 53), timeout=1.5)
+            s.close()
+            return True
+        except Exception:
+            time.sleep(1)
+    return False
 
 class KodiRPC:
     def __init__(self):
@@ -67,27 +78,65 @@ class KodiRPC:
                 self.close()
         return {}
 
-def check_pts_freeze(last_size):
+def auto_resume_last_channel(rpc):
+    # Only auto-resume if nothing is playing yet and internet + PVR are ready
+    if not wait_for_internet(30):
+        return
+    for _ in range(30):
+        players = rpc.call("Player.GetActivePlayers").get("result", [])
+        if players:
+            return
+        chans = rpc.call("PVR.GetChannels", {"channelgroupid": "alltv", "limits": {"start": 0, "end": 50}}).get("result", {}).get("channels", [])
+        if chans:
+            break
+        time.sleep(1)
+    else:
+        return
+    time.sleep(2)
+    if rpc.call("Player.GetActivePlayers").get("result", []):
+        return
+    target_id = None
+    if os.path.exists(LAST_FILE):
+        try:
+            saved = int(open(LAST_FILE).read().strip())
+            all_ch = rpc.call("PVR.GetChannels", {"channelgroupid": "alltv"}).get("result", {}).get("channels", [])
+            if any(c["channelid"] == saved for c in all_ch):
+                target_id = saved
+        except Exception:
+            pass
+    if target_id is None:
+        target_id = chans[0]["channelid"]
+    rpc.call("Player.Open", {"item": {"channelid": target_id}})
+
+def check_log_health(last_size):
+    """Detect huge PTS jump (>15s) or VDEC close deadlock (Closing stream player 2)."""
     try:
         sz = os.path.getsize(KODI_LOG)
-        if sz <= last_size:
-            return sz, False
         with open(KODI_LOG, "rb") as f:
             f.seek(max(0, sz - 4096))
             tail = f.read().decode("utf-8", "ignore")
         errs = [abs(float(x)) for x in re.findall(r"large audio sync error:\s*(-?[0-9.]+)", tail)]
-        return sz, (sum(1 for e in errs if e > 15000.0) >= 4)
+        pts_frozen = (sz > last_size) and (sum(1 for e in errs if e > 15000.0) >= 4)
+        # Check if Closing stream player 2 appeared without finished waiting
+        close_pos = tail.rfind("Closing stream player 2")
+        done_pos = tail.rfind("finished waiting")
+        vdec_stuck = (close_pos >= 0 and close_pos > done_pos)
+        return sz, pts_frozen, vdec_stuck
     except Exception:
-        return last_size, False
+        return last_size, False, False
 
 def main():
-    time.sleep(10)
+    time.sleep(5)
     boost_kodi()
     rpc = KodiRPC()
+    auto_resume_last_channel(rpc)
+
     last_log_sz = os.path.getsize(KODI_LOG) if os.path.exists(KODI_LOG) else 0
     last_time_key = None
     stuck_ticks = 0
+    vdec_stuck_ticks = 0
     last_recover = 0
+    last_saved_cid = None
     tick = 0
 
     while True:
@@ -95,11 +144,32 @@ def main():
         tick += 1
 
         try:
+            last_log_sz, pts_frozen, vdec_stuck = check_log_health(last_log_sz)
+            if vdec_stuck:
+                vdec_stuck_ticks += 1
+                if vdec_stuck_ticks >= 2 and (time.time() - last_recover) > 45:
+                    # Hardware VDEC thread deadlocked on close -> cleanly restart Kodi
+                    subprocess.run(["systemctl", "restart", "kodi"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    vdec_stuck_ticks = 0
+                    last_recover = time.time()
+                    rpc.close()
+                    time.sleep(10)
+                    auto_resume_last_channel(rpc)
+                    continue
+            else:
+                vdec_stuck_ticks = 0
+
             players = rpc.call("Player.GetActivePlayers").get("result", [])
             vid = next((p["playerid"] for p in players if p.get("type") == "video"), None)
             if vid is None:
                 last_time_key, stuck_ticks = None, 0
             else:
+                item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
+                cid = item.get("id")
+                if item.get("type") == "channel" and cid and cid != last_saved_cid:
+                    last_saved_cid = cid
+                    open(LAST_FILE, "w").write(str(cid))
+
                 props = rpc.call("Player.GetProperties", {"playerid": vid, "properties": ["time", "speed"]}).get("result", {})
                 speed = props.get("speed", 0)
                 t = props.get("time") or {}
@@ -113,11 +183,7 @@ def main():
                 else:
                     last_time_key, stuck_ticks = None, 0
 
-                last_log_sz, pts_frozen = check_pts_freeze(last_log_sz)
-                # Trigger recovery if stream is frozen (clock stuck >=16s OR huge PTS jump)
                 if (stuck_ticks >= 2 or pts_frozen) and (time.time() - last_recover) > 25:
-                    item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
-                    cid = item.get("id")
                     if item.get("type") == "channel" and cid:
                         rpc.call("Player.Stop", {"playerid": vid})
                         time.sleep(1.5)
