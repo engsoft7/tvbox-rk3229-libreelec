@@ -1,0 +1,12 @@
+[Unit]
+Description=TV Box Adaptive Fluidez Optimizer
+After=kodi.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /storage/.config/tvbox_ai_optimizer.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=kodi.target

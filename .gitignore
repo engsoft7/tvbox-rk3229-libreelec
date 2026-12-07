@@ -1,0 +1,6 @@
+# Never commit private secrets, Wi-Fi passwords, API keys, or local caches
+*api_keys*
+*connman*
+*.tar.gz
+*.db
+.ssh/

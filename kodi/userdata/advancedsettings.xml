@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<advancedsettings version="1.0">
+  <splash>true</splash>
+  <remotedelay>2</remotedelay>
+  <remoterepeat>120</remoterepeat>
+  <imageres>540</imageres>
+  <fanartres>720</fanartres>
+  <gui>
+    <algorithmdirtyregions>3</algorithmdirtyregions>
+    <nofliptimeout>0</nofliptimeout>
+  </gui>
+  <network>
+    <curlclienttimeout>15</curlclienttimeout><curllowspeedtime>15</curllowspeedtime></network>
+</advancedsettings>

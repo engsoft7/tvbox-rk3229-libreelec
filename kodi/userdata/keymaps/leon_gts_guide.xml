@@ -1,0 +1,26 @@
+<keymap>
+  <global>
+    <joystick profile="game.controller.default">
+      <guide>ActivateWindow(Home)</guide>
+      <guide holdtime="700">ActivateWindow(ShutdownMenu)</guide>
+    </joystick>
+  </global>
+  <FullscreenLiveTV>
+    <joystick profile="game.controller.default">
+      <guide>ActivateWindow(PVROSDChannels)</guide>
+      <guide holdtime="700">ActivateWindow(ShutdownMenu)</guide>
+    </joystick>
+  </FullscreenLiveTV>
+  <TVChannels>
+    <joystick profile="game.controller.default">
+      <left>noop</left>
+      <left holdtime="400">Left</left>
+    </joystick>
+  </TVChannels>
+  <RadioChannels>
+    <joystick profile="game.controller.default">
+      <left>noop</left>
+      <left holdtime="400">Left</left>
+    </joystick>
+  </RadioChannels>
+</keymap>

@@ -1,0 +1,10 @@
+<settings version="2">
+    <setting id="adaptivestream.type">default</setting>
+    <setting id="adaptivestream.res.max">720p</setting>
+    <setting id="adaptivestream.res.secure.max">720p</setting>
+    <setting id="adaptivestream.bandwidth.init.auto">false</setting>
+    <setting id="adaptivestream.bandwidth.init">1500</setting>
+    <setting id="adaptivestream.bandwidth.max">2500</setting>
+    <setting id="ASSUREDBUFFERDURATION">60</setting>
+    <setting id="MAXBUFFERDURATION">120</setting>
+</settings>
