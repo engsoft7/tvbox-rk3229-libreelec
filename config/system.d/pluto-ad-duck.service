@@ -1,0 +1,13 @@
+[Unit]
+Description=Pluto TV Break Loop Auto Volume Ducker (-50%)
+After=kodi.service
+
+[Service]
+Type=simple
+Nice=15
+ExecStart=/usr/bin/python3 /storage/.config/pluto_ad_duck.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=kodi.target
