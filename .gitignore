@@ -4,3 +4,5 @@
 *.tar.gz
 *.db
 .ssh/
+__pycache__/
+*.pyc
