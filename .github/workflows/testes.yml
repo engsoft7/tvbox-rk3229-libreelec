@@ -1,0 +1,21 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  epg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile config/update_epg.py config/pluto_ad_duck.py config/tvbox_ai_optimizer.py
+      - run: pip install pytest
+      - run: python -m pytest -q tests
