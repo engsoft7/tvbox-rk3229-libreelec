@@ -267,6 +267,7 @@ def main():
 
     watcher = LogStreamWatcher(KODI_LOG)
     last_time_key = None
+    clock_ever_moved = False
     stuck_ticks = 0
     vdec_stuck_ticks = 0
     last_recover = 0.0
@@ -315,7 +316,7 @@ def main():
                         recent_recoveries.append(now_t)
                         last_recover = time.time()
                         play_started_at = last_recover
-                        last_time_key, stuck_ticks = None, 0
+                        last_time_key, clock_ever_moved, stuck_ticks = None, False, 0
                         continue
                     else:
                         slog(f"AVISO: canal {was_playing_cid} falhou 3x em 90s; parando tentativas.")
@@ -323,7 +324,7 @@ def main():
                             trigger_channel_healer()
                             last_healer_trigger = now_t
                 was_playing_cid = None
-                last_time_key, stuck_ticks = None, 0
+                last_time_key, clock_ever_moved, stuck_ticks = None, False, 0
             else:
                 item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
                 cid = item.get("id")
@@ -332,7 +333,7 @@ def main():
                     if cid != was_playing_cid:
                         was_playing_cid = cid
                         play_started_at = now_t
-                        last_time_key, stuck_ticks = None, 0
+                        last_time_key, clock_ever_moved, stuck_ticks = None, False, 0
                     if cid != last_saved_cid:
                         last_saved_cid = cid
                         with open(LAST_FILE, "w", encoding="utf-8") as f:
@@ -343,13 +344,19 @@ def main():
                 t = props.get("time") or {}
                 t_key = (t.get("hours"), t.get("minutes"), t.get("seconds"))
                 if speed == 1:
-                    if t_key == last_time_key:
-                        stuck_ticks += 1
-                    else:
+                    if last_time_key is None:
                         last_time_key = t_key
                         stuck_ticks = 0
+                    elif t_key != last_time_key:
+                        # Clock genuinely moved -> freeze detection is valid for this stream
+                        if t_key != (0, 0, 0):
+                            clock_ever_moved = True
+                        last_time_key = t_key
+                        stuck_ticks = 0
+                    elif clock_ever_moved and t_key != (0, 0, 0):
+                        stuck_ticks += 1
                 else:
-                    last_time_key, stuck_ticks = None, 0
+                    last_time_key, clock_ever_moved, stuck_ticks = None, False, 0
 
                 # Ignore transient buffering noise during the first 12s after opening a channel
                 grace_over = (now_t - play_started_at) > 12.0
@@ -361,8 +368,8 @@ def main():
                     reason = "ActiveAE PTS desync >10s"
                 elif grace_over and ev["render_stall"]:
                     reason = "Audio/Video renderer stall"
-                elif grace_over and stuck_ticks >= 4:
-                    reason = "Relogio congelado >=12s"
+                elif grace_over and clock_ever_moved and stuck_ticks >= 5:
+                    reason = "Relogio congelado >=15s"
 
                 if is_channel and reason and (now_t - last_recover) > 15:
                     recent_recoveries = [t for t in recent_recoveries if (now_t - t) < 90]
@@ -376,6 +383,7 @@ def main():
                         play_started_at = last_recover
                         stuck_ticks = 0
                         last_time_key = None
+                        clock_ever_moved = False
                     else:
                         slog(f"AVISO: canal {cid} atingiu limite de 3 recuperacoes em 90s.")
                         if (now_t - last_healer_trigger) > 1800:
