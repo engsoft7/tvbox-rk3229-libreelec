@@ -14,4 +14,7 @@
     <curlclienttimeout>15</curlclienttimeout>
     <curllowspeedtime>15</curllowspeedtime>
   </network>
+  <audio>
+    <volumesteps>50</volumesteps>
+  </audio>
 </advancedsettings>
