@@ -1,7 +1,27 @@
 #!/usr/bin/env python3
-import json, re, socket, ssl, time, urllib.request
+"""
+Smart Per-Channel Volume Leveler + Pluto TV Ad-Break Volume Ducking (v2)
+- Learns and remembers your preferred volume per channel automatically
+  (/storage/.cache/channel_vol_memory.json)
+- Applies balanced defaults: Pluto TV = 100% (quieter streams), Open TV = 85% (louder streams)
+- During Pluto TV commercial breaks/bumpers, ducks volume by 30% and restores automatically
+"""
+
+import json
+import os
+import re
+import socket
+import ssl
+import time
+import urllib.request
 
 M3U_PATH = "/storage/.kodi/userdata/canais_brasil_ativos.m3u"
+VOL_MEM_PATH = "/storage/.cache/channel_vol_memory.json"
+
+DEFAULT_PLUTO_VOL = 100
+DEFAULT_OPEN_VOL = 85
+AD_DUCK_FACTOR = 0.70  # -30% during Pluto TV commercials
+
 AD_MARKERS = (
     "pluto_tv_oando", "pluto_tv_o_and_o", "ad_bumper", "adbumper",
     "animation_dots", "bumper", "_ad/", "_ad%", "/ad/", "creative", "slate", "promo",
@@ -10,6 +30,7 @@ AD_MARKERS = (
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE
+
 
 def load_pluto_map():
     pmap = {}
@@ -29,6 +50,28 @@ def load_pluto_map():
         pass
     return pmap
 
+
+def load_vol_memory():
+    if os.path.exists(VOL_MEM_PATH):
+        try:
+            with open(VOL_MEM_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+
+def save_vol_memory(mem):
+    try:
+        os.makedirs(os.path.dirname(VOL_MEM_PATH), exist_ok=True)
+        tmp = VOL_MEM_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(mem, f, indent=2, ensure_ascii=False)
+        os.replace(tmp, VOL_MEM_PATH)
+    except Exception:
+        pass
+
+
 class KodiRPC:
     def __init__(self):
         self.s = None
@@ -36,8 +79,10 @@ class KodiRPC:
 
     def close(self):
         if self.s:
-            try: self.s.close()
-            except Exception: pass
+            try:
+                self.s.close()
+            except Exception:
+                pass
             self.s = None
 
     def call(self, method, params=None):
@@ -76,6 +121,7 @@ class KodiRPC:
                 self.close()
         return {}
 
+
 def get_variant_url(master_url):
     req = urllib.request.Request(master_url, headers={"User-Agent": "Kodi/21.0"})
     with urllib.request.urlopen(req, timeout=4, context=ctx) as r:
@@ -87,65 +133,123 @@ def get_variant_url(master_url):
             return l if l.startswith("http") else (final_u.rsplit("/", 1)[0] + "/" + l)
     return None
 
+
 def is_pluto_break(variant_url):
     req = urllib.request.Request(variant_url, headers={"User-Agent": "Kodi/21.0"})
     with urllib.request.urlopen(req, timeout=4, context=ctx) as r:
         media = r.read(16384).decode("utf-8", "ignore")
     segs = [l.strip().lower() for l in media.splitlines() if l.strip() and not l.startswith("#")]
-    return bool(segs) and any(any(m in u for m in AD_MARKERS) for u in segs[:2])
+    if not segs:
+        return False
+    tail = segs[-3:]
+    hits = sum(1 for s in tail if any(m in s for m in AD_MARKERS))
+    return hits >= 1
+
 
 def main():
-    pluto_map = load_pluto_map()
+    time.sleep(8)
     rpc = KodiRPC()
-    ducked, saved_vol, ducked_vol = False, None, None
-    cached_cid, cached_variant, variant_ts = None, None, 0
+    pmap = load_pluto_map()
+    vol_mem = load_vol_memory()
+    last_m3u_mtime = os.path.getmtime(M3U_PATH) if os.path.exists(M3U_PATH) else 0
+
+    cur_chan_key = None
+    cur_pluto_id = None
+    variant_url = None
+    ducked = False
+    saved_vol = None
+    last_applied_vol = None
+    last_ad_check = 0.0
 
     while True:
-        time.sleep(5)
+        time.sleep(2.0)
         try:
+            if os.path.exists(M3U_PATH):
+                mt = os.path.getmtime(M3U_PATH)
+                if mt != last_m3u_mtime:
+                    pmap = load_pluto_map()
+                    last_m3u_mtime = mt
+
             players = rpc.call("Player.GetActivePlayers").get("result", [])
             vid = next((p["playerid"] for p in players if p.get("type") == "video"), None)
             if vid is None:
                 if ducked and saved_vol is not None:
                     rpc.call("Application.SetVolume", {"volume": saved_vol})
-                ducked, saved_vol, ducked_vol = False, None, None
+                    ducked = False
+                    saved_vol = None
+                cur_chan_key = None
+                cur_pluto_id = None
+                variant_url = None
+                last_applied_vol = None
                 continue
 
             item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
-            ch_name = (item.get("channel") or item.get("label") or "").strip().lower()
-            entry = pluto_map.get(ch_name)
-            if not entry:
-                if ducked and saved_vol is not None:
-                    rpc.call("Application.SetVolume", {"volume": saved_vol})
-                ducked, saved_vol, ducked_vol = False, None, None
+            if item.get("type") != "channel":
                 continue
 
-            cid, master_url = entry
-            now = time.time()
-            if cid != cached_cid or not cached_variant or (now - variant_ts) > 240:
-                cached_variant = get_variant_url(master_url)
-                cached_cid = cid
-                variant_ts = now
-            if not cached_variant:
+            cname = (item.get("channel") or item.get("label") or "").strip().lower()
+            if not cname:
                 continue
 
-            in_break = is_pluto_break(cached_variant)
-            cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume")
-            if cur_vol is None:
+            is_pluto = cname in pmap
+
+            # 1. Channel switched -> apply memorized or balanced default volume for this channel
+            if cname != cur_chan_key:
+                cur_chan_key = cname
+                if ducked:
+                    ducked = False
+                    saved_vol = None
+                target_vol = vol_mem.get(cname, DEFAULT_PLUTO_VOL if is_pluto else DEFAULT_OPEN_VOL)
+                target_vol = max(10, min(100, int(target_vol)))
+                rpc.call("Application.SetVolume", {"volume": target_vol})
+                last_applied_vol = target_vol
+                if is_pluto:
+                    cur_pluto_id, master_u = pmap[cname]
+                    try:
+                        variant_url = get_variant_url(master_u)
+                    except Exception:
+                        variant_url = None
+                else:
+                    cur_pluto_id = None
+                    variant_url = None
+                last_ad_check = 0.0
                 continue
 
-            if in_break and not ducked:
-                saved_vol = int(cur_vol)
-                ducked_vol = max(5, int(round(saved_vol * 0.7)))
-                rpc.call("Application.SetVolume", {"volume": ducked_vol})
-                ducked = True
-            elif not in_break and ducked:
-                if saved_vol is not None and abs(int(cur_vol) - int(ducked_vol or 0)) <= 5:
-                    rpc.call("Application.SetVolume", {"volume": saved_vol})
-                ducked, saved_vol, ducked_vol = False, None, None
+            # 2. Learn user's manual volume adjustments (when NOT ducked in an ad)
+            if not ducked:
+                cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume")
+                if isinstance(cur_vol, int) and last_applied_vol is not None and cur_vol != last_applied_vol:
+                    vol_mem[cname] = cur_vol
+                    save_vol_memory(vol_mem)
+                    last_applied_vol = cur_vol
+
+            # 3. Pluto TV commercial break ducking (-30%)
+            if is_pluto and variant_url and (time.time() - last_ad_check) >= 5.0:
+                last_ad_check = time.time()
+                try:
+                    in_ad = is_pluto_break(variant_url)
+                except Exception:
+                    try:
+                        variant_url = get_variant_url(pmap[cname][1])
+                    except Exception:
+                        variant_url = None
+                    in_ad = False
+
+                if in_ad and not ducked:
+                    cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume", DEFAULT_PLUTO_VOL)
+                    saved_vol = cur_vol
+                    duck_vol = max(10, int(round(cur_vol * AD_DUCK_FACTOR)))
+                    rpc.call("Application.SetVolume", {"volume": duck_vol})
+                    ducked = True
+                elif not in_ad and ducked:
+                    restore_v = saved_vol if saved_vol is not None else vol_mem.get(cname, DEFAULT_PLUTO_VOL)
+                    rpc.call("Application.SetVolume", {"volume": restore_v})
+                    last_applied_vol = restore_v
+                    ducked = False
+                    saved_vol = None
         except Exception:
-            cached_variant = None
             rpc.close()
+
 
 if __name__ == "__main__":
     main()

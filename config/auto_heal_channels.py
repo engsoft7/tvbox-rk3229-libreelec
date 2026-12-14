@@ -96,11 +96,26 @@ def test_url(url, is_radio=False, timeout=7, retries=2):
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
                 code = r.status
-                body = r.read(1024)
+                final_url = r.geturl()
+                body = r.read(4096)
                 if code == 200:
                     if is_radio and len(body) > 0:
                         return True, "200"
-                    if b"#EXTM3U" in body or len(body) > 100:
+                    if b"#EXTM3U" in body:
+                        # Deep check on non-Pluto HLS: verify first sub-playlist or .ts segment actually responds!
+                        if "jmp2.uk/plu-" not in url:
+                            txt = body.decode("utf-8", errors="ignore")
+                            sub = next((l.strip() for l in txt.splitlines() if l.strip() and not l.startswith("#")), None)
+                            if sub:
+                                sub_url = sub if sub.startswith("http") else (final_url.rsplit("/", 1)[0] + "/" + sub.lstrip("/"))
+                                req2 = urllib.request.Request(sub_url, headers={"User-Agent": UA})
+                                with urllib.request.urlopen(req2, timeout=timeout, context=SSL_CTX) as r2:
+                                    if r2.status == 200 and len(r2.read(512)) > 0:
+                                        return True, "200"
+                                err = "sub-stream failed"
+                                raise RuntimeError(err)
+                        return True, "200"
+                    if len(body) > 100:
                         return True, "200"
                 err = f"HTTP {code} (invalid body)"
         except urllib.error.HTTPError as e:
