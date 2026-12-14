@@ -375,13 +375,17 @@ def main():
             with open(M3U_PATH, "r", encoding="utf-8") as src, open(M3U_BAK, "w", encoding="utf-8") as dst:
                 dst.write(src.read())
 
+            isa_hosts = (
+                "jmp2.uk/plu-", "amagi", "wurl.com", "ssai",
+                "dai.google.com", "mediatailor", "video24.mais.uol.com.br",
+            )
             out_lines = [header]
             for e in new_entries:
                 out_lines.append(e["extinf"])
                 for p in e["props"]:
                     if not p.strip().startswith("#KODIPROP:inputstream="):
                         out_lines.append(p)
-                if "jmp2.uk/plu-" in e["url"]:
+                if any(h in e["url"].lower() for h in isa_hosts):
                     out_lines.append("#KODIPROP:inputstream=inputstream.adaptive")
                 out_lines.append(e["url"])
 
