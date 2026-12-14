@@ -141,7 +141,8 @@ def is_pluto_break(variant_url):
     segs = [l.strip().lower() for l in media.splitlines() if l.strip() and not l.startswith("#")]
     if not segs:
         return False
-    tail = segs[-3:]
+    # Check last 6 segments (~24-30s) to bridge across third-party ad segments inside a break
+    tail = segs[-6:]
     hits = sum(1 for s in tail if any(m in s for m in AD_MARKERS))
     return hits >= 1
 
@@ -157,6 +158,7 @@ def main():
     cur_pluto_id = None
     variant_url = None
     ducked = False
+    clear_streak = 0  # Consecutive clean checks required before restoring volume (anti-bounce)
     saved_vol = None
     last_applied_vol = None
     last_ad_check = 0.0
@@ -223,7 +225,7 @@ def main():
                     save_vol_memory(vol_mem)
                     last_applied_vol = cur_vol
 
-            # 3. Pluto TV commercial break ducking (-30%)
+            # 3. Pluto TV commercial break ducking (-30%) with 15s hysteresis (anti-bounce)
             if is_pluto and variant_url and (time.time() - last_ad_check) >= 5.0:
                 last_ad_check = time.time()
                 try:
@@ -235,18 +237,24 @@ def main():
                         variant_url = None
                     in_ad = False
 
-                if in_ad and not ducked:
-                    cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume", DEFAULT_PLUTO_VOL)
-                    saved_vol = cur_vol
-                    duck_vol = max(10, int(round(cur_vol * AD_DUCK_FACTOR)))
-                    rpc.call("Application.SetVolume", {"volume": duck_vol})
-                    ducked = True
-                elif not in_ad and ducked:
-                    restore_v = saved_vol if saved_vol is not None else vol_mem.get(cname, DEFAULT_PLUTO_VOL)
-                    rpc.call("Application.SetVolume", {"volume": restore_v})
-                    last_applied_vol = restore_v
-                    ducked = False
-                    saved_vol = None
+                if in_ad:
+                    clear_streak = 0
+                    if not ducked:
+                        cur_vol = rpc.call("Application.GetProperties", {"properties": ["volume"]}).get("result", {}).get("volume", DEFAULT_PLUTO_VOL)
+                        saved_vol = cur_vol
+                        duck_vol = max(10, int(round(cur_vol * AD_DUCK_FACTOR)))
+                        rpc.call("Application.SetVolume", {"volume": duck_vol})
+                        ducked = True
+                elif ducked:
+                    # Wait 3 consecutive clean checks (~15s) to match ISA buffer & prevent ping-pong
+                    clear_streak += 1
+                    if clear_streak >= 3:
+                        restore_v = saved_vol if saved_vol is not None else vol_mem.get(cname, DEFAULT_PLUTO_VOL)
+                        rpc.call("Application.SetVolume", {"volume": restore_v})
+                        last_applied_vol = restore_v
+                        ducked = False
+                        clear_streak = 0
+                        saved_vol = None
         except Exception:
             rpc.close()
 
