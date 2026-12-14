@@ -3,6 +3,16 @@
     <joystick profile="game.controller.default">
       <guide>ActivateWindow(Home)</guide>
       <guide holdtime="700">ActivateWindow(ShutdownMenu)</guide>
+      <leftstickup>noop</leftstickup>
+      <leftstickdown>noop</leftstickdown>
+      <leftstickleft>noop</leftstickleft>
+      <leftstickright>noop</leftstickright>
+      <rightstickup>noop</rightstickup>
+      <rightstickdown>noop</rightstickdown>
+      <rightstickleft>noop</rightstickleft>
+      <rightstickright>noop</rightstickright>
+      <lefttrigger>noop</lefttrigger>
+      <righttrigger>noop</righttrigger>
     </joystick>
   </global>
   <FullscreenLiveTV>
