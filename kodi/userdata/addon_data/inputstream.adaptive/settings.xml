@@ -1,5 +1,5 @@
 <settings version="2">
-    <setting id="adaptivestream.type">default</setting>
+    <setting id="adaptivestream.type">fixed-res</setting>
     <setting id="adaptivestream.res.max">720p</setting>
     <setting id="adaptivestream.res.secure.max">720p</setting>
     <setting id="adaptivestream.bandwidth.init.auto">false</setting>

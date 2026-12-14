@@ -16,11 +16,15 @@ def load_pluto_map():
     try:
         lines = open(M3U_PATH, encoding="utf-8", errors="ignore").read().splitlines()
         for i, l in enumerate(lines):
-            if l.startswith("#EXTINF:") and i + 1 < len(lines):
-                u = lines[i + 1].strip()
-                m = re.search(r"plu-([0-9a-f]{24})", u)
-                if m:
-                    pmap[l.rsplit(",", 1)[-1].strip().lower()] = (m.group(1), u)
+            if l.startswith("#EXTINF:"):
+                j = i + 1
+                while j < len(lines) and not lines[j].strip().startswith("http"):
+                    j += 1
+                if j < len(lines):
+                    u = lines[j].strip()
+                    m = re.search(r"plu-([0-9a-f]{24})", u)
+                    if m:
+                        pmap[l.rsplit(",", 1)[-1].strip().lower()] = (m.group(1), u)
     except Exception:
         pass
     return pmap

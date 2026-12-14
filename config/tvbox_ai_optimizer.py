@@ -109,11 +109,11 @@ def auto_resume_last_channel(rpc):
     rpc.call("Player.Open", {"item": {"channelid": target_id}})
 
 def check_log_health(last_size):
-    """Detect huge PTS jump (>15s) or VDEC close deadlock (Closing stream player 2)."""
+    """Detect huge PTS jump (>15s), VDEC close deadlock, or unexpected Pluto/HLS EOF."""
     try:
         sz = os.path.getsize(KODI_LOG)
         with open(KODI_LOG, "rb") as f:
-            f.seek(max(0, sz - 4096))
+            f.seek(max(0, sz - 6144))
             tail = f.read().decode("utf-8", "ignore")
         errs = [abs(float(x)) for x in re.findall(r"large audio sync error:\s*(-?[0-9.]+)", tail)]
         pts_frozen = (sz > last_size) and (sum(1 for e in errs if e > 15000.0) >= 4)
@@ -121,9 +121,17 @@ def check_log_health(last_size):
         close_pos = tail.rfind("Closing stream player 2")
         done_pos = tail.rfind("finished waiting")
         vdec_stuck = (close_pos >= 0 and close_pos > done_pos)
-        return sz, pts_frozen, vdec_stuck
+        # Check if player exited due to unexpected HLS/Pluto discontinuity EOF or demuxer error
+        eof_markers = (
+            "Process - eof reading from demuxer",
+            "OpenDemuxStream - Error creating demuxer",
+            "Codec id 27 require extradata",
+            "Cannot initialize TS sample reader",
+        )
+        eof_crash = (sz > last_size) and any(m in tail for m in eof_markers)
+        return sz, pts_frozen, vdec_stuck, eof_crash
     except Exception:
-        return last_size, False, False
+        return last_size, False, False, False
 
 def main():
     time.sleep(5)
@@ -137,17 +145,19 @@ def main():
     vdec_stuck_ticks = 0
     last_recover = 0
     last_saved_cid = None
+    was_playing_cid = None
+    eof_reopen_times = []
     tick = 0
 
     while True:
-        time.sleep(8)
+        time.sleep(3)
         tick += 1
 
         try:
-            last_log_sz, pts_frozen, vdec_stuck = check_log_health(last_log_sz)
+            last_log_sz, pts_frozen, vdec_stuck, eof_crash = check_log_health(last_log_sz)
             if vdec_stuck:
                 vdec_stuck_ticks += 1
-                if vdec_stuck_ticks >= 2 and (time.time() - last_recover) > 45:
+                if vdec_stuck_ticks >= 5 and (time.time() - last_recover) > 45:
                     # Hardware VDEC thread deadlocked on close -> cleanly restart Kodi
                     subprocess.run(["systemctl", "restart", "kodi"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     vdec_stuck_ticks = 0
@@ -162,13 +172,27 @@ def main():
             players = rpc.call("Player.GetActivePlayers").get("result", [])
             vid = next((p["playerid"] for p in players if p.get("type") == "video"), None)
             if vid is None:
+                # Auto-reopen channel if playback ended unexpectedly from Pluto/HLS EOF or demuxer crash
+                now_t = time.time()
+                if was_playing_cid and eof_crash and (now_t - last_recover) > 12:
+                    eof_reopen_times = [t for t in eof_reopen_times if (now_t - t) < 90]
+                    if len(eof_reopen_times) < 3:
+                        time.sleep(1.5)
+                        rpc.call("Player.Open", {"item": {"channelid": was_playing_cid}})
+                        eof_reopen_times.append(now_t)
+                        last_recover = now_t
+                        last_time_key, stuck_ticks = None, 0
+                        continue
+                was_playing_cid = None
                 last_time_key, stuck_ticks = None, 0
             else:
                 item = rpc.call("Player.GetItem", {"playerid": vid, "properties": ["channel"]}).get("result", {}).get("item", {})
                 cid = item.get("id")
-                if item.get("type") == "channel" and cid and cid != last_saved_cid:
-                    last_saved_cid = cid
-                    open(LAST_FILE, "w").write(str(cid))
+                if item.get("type") == "channel" and cid:
+                    was_playing_cid = cid
+                    if cid != last_saved_cid:
+                        last_saved_cid = cid
+                        open(LAST_FILE, "w").write(str(cid))
 
                 props = rpc.call("Player.GetProperties", {"playerid": vid, "properties": ["time", "speed"]}).get("result", {})
                 speed = props.get("speed", 0)
@@ -183,7 +207,7 @@ def main():
                 else:
                     last_time_key, stuck_ticks = None, 0
 
-                if (stuck_ticks >= 2 or pts_frozen) and (time.time() - last_recover) > 25:
+                if (stuck_ticks >= 5 or pts_frozen) and (time.time() - last_recover) > 25:
                     if item.get("type") == "channel" and cid:
                         rpc.call("Player.Stop", {"playerid": vid})
                         time.sleep(1.5)
@@ -194,7 +218,7 @@ def main():
         except Exception:
             rpc.close()
 
-        if tick % 8 == 0:
+        if tick % 20 == 0:
             boost_kodi()
             if get_mem_avail_mb() < 75:
                 try:
