@@ -207,10 +207,10 @@ def main():
                 else:
                     last_time_key, stuck_ticks = None, 0
 
-                if (stuck_ticks >= 5 or pts_frozen) and (time.time() - last_recover) > 25:
+                if (stuck_ticks >= 5 or pts_frozen or eof_crash) and (time.time() - last_recover) > 15:
                     if item.get("type") == "channel" and cid:
                         rpc.call("Player.Stop", {"playerid": vid})
-                        time.sleep(1.5)
+                        time.sleep(1.0)
                         rpc.call("Player.Open", {"item": {"channelid": cid}})
                         last_recover = time.time()
                         stuck_ticks = 0
