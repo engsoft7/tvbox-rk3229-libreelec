@@ -1,8 +1,9 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="SBT.br" tvg-logo="https://i.imgur.com/tc1ALuu.png" group-title="★ Favoritos;Undefined",SBT HD
 https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
-#EXTINF:-1 tvg-id="Record.TV.br" tvg-logo="https://i.imgur.com/VcHy0fu.png" group-title="★ Favoritos;General",RecordTV Interior SP
-http://200.77.176.130:8000/udp/224.0.0.4:49152
+#EXTINF:-1 tvg-id="6102e04e9ab1db0007a980a1" tvg-logo="https://images.pluto.tv/channels/6102e04e9ab1db0007a980a1/colorLogoPNG.png" group-title="★ Favoritos;News",Record News (Pluto TV)
+#KODIPROP:inputstream=inputstream.adaptive
+https://jmp2.uk/plu-6102e04e9ab1db0007a980a1.m3u8
 #EXTINF:-1 tvg-id="Band.br" tvg-logo="https://i.imgur.com/ZWFxlU1.png" group-title="★ Favoritos;General",RBATV (720p)
 https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
 #EXTINF:-1 tvg-id="TV.Cultura.br" group-title="★ Favoritos;General",Cultura Fast (720p)
@@ -478,9 +479,6 @@ https://jmp2.uk/plu-663b9de4f999220008230fa8.m3u8
 #EXTINF:-1 tvg-id="604a8dedbca75b0007b1c753" tvg-logo="https://images.pluto.tv/channels/604a8dedbca75b0007b1c753/colorLogoPNG.png" group-title="Education",Pluto TV Paisagens por Stingray (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-604a8dedbca75b0007b1c753.m3u8
-#EXTINF:-1 tvg-id="6102e04e9ab1db0007a980a1" tvg-logo="https://images.pluto.tv/channels/6102e04e9ab1db0007a980a1/colorLogoPNG.png" group-title="News",Pluto TV Record News (720p)
-#KODIPROP:inputstream=inputstream.adaptive
-https://jmp2.uk/plu-6102e04e9ab1db0007a980a1.m3u8
 #EXTINF:-1 tvg-id="5f1212ad1728050007a523b8" tvg-logo="https://i.imgur.com/wztO3GM.png" group-title="Entertainment",Pluto TV Retro
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f1212ad1728050007a523b8.m3u8
