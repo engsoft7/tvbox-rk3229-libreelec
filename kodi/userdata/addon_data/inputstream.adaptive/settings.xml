@@ -5,6 +5,6 @@
     <setting id="adaptivestream.bandwidth.init.auto">false</setting>
     <setting id="adaptivestream.bandwidth.init">1500</setting>
     <setting id="adaptivestream.bandwidth.max">2500</setting>
-    <setting id="ASSUREDBUFFERDURATION">60</setting>
-    <setting id="MAXBUFFERDURATION">120</setting>
+    <setting id="ASSUREDBUFFERDURATION">20</setting>
+    <setting id="MAXBUFFERDURATION">40</setting>
 </settings>
