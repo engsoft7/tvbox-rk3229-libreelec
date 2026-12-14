@@ -217,9 +217,33 @@ class LogStreamWatcher:
         return events
 
 
+def ensure_epg_after_ntp(rpc):
+    """If Kodi loaded EPG before NTP synced (clock stuck in 2025 -> 0 entries), reload pvr.iptvsimple once NTP is ready."""
+    for _ in range(25):
+        if datetime.now().year >= 2026:
+            break
+        time.sleep(1)
+    if datetime.now().year < 2026:
+        return
+    try:
+        chans = rpc.call("PVR.GetChannels", {"channelgroupid": "alltv", "properties": ["broadcastnow"]}).get("result", {}).get("channels", [])
+        if not chans:
+            return
+        with_epg = sum(1 for c in chans[:30] if c.get("broadcastnow", {}).get("title"))
+        if with_epg < 5:
+            slog(f"EPG vazio apos NTP ({with_epg}/30) -> recarregando pvr.iptvsimple para importar grade completa")
+            rpc.call("Addons.SetAddonEnabled", {"addonid": "pvr.iptvsimple", "enabled": False})
+            time.sleep(1.5)
+            rpc.call("Addons.SetAddonEnabled", {"addonid": "pvr.iptvsimple", "enabled": True})
+            time.sleep(4.0)
+    except Exception:
+        pass
+
+
 def auto_resume_last_channel(rpc):
     if not wait_for_internet(30):
         return
+    ensure_epg_after_ntp(rpc)
     chans = []
     for _ in range(30):
         chans = rpc.call("PVR.GetChannels", {"channelgroupid": "alltv"}).get("result", {}).get("channels", [])
