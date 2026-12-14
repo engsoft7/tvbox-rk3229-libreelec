@@ -15,6 +15,6 @@
     <curllowspeedtime>15</curllowspeedtime>
   </network>
   <audio>
-    <volumesteps>50</volumesteps>
+    <volumesteps>90</volumesteps>
   </audio>
 </advancedsettings>
