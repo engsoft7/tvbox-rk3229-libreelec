@@ -1,20 +1,20 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="SBT.br" tvg-logo="https://i.imgur.com/tc1ALuu.png" group-title="★ Favoritos;Undefined",SBT HD
+#EXTINF:-1 tvg-id="SBT.br" tvg-logo="https://i.imgur.com/tc1ALuu.png" group-title="★ Favoritos;Canais Abertos",SBT HD
 https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
 #EXTINF:-1 tvg-id="6102e04e9ab1db0007a980a1" tvg-logo="https://images.pluto.tv/channels/6102e04e9ab1db0007a980a1/colorLogoPNG.png" group-title="★ Favoritos;Pluto TV",Record News (Pluto TV)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-6102e04e9ab1db0007a980a1.m3u8
-#EXTINF:-1 tvg-id="Band.br" tvg-logo="https://i.imgur.com/ZWFxlU1.png" group-title="★ Favoritos;General",RBATV (720p)
+#EXTINF:-1 tvg-id="Band.br" tvg-logo="https://i.imgur.com/ZWFxlU1.png" group-title="★ Favoritos;Canais Abertos",RBATV (720p)
 https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
-#EXTINF:-1 tvg-id="TV.Cultura.br" group-title="★ Favoritos;General",Cultura Fast (720p)
+#EXTINF:-1 tvg-id="TV.Cultura.br" group-title="★ Favoritos;Canais Abertos",Cultura Fast (720p)
 https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8
-#EXTINF:-1 tvg-id="64b9370b409629000802d32b" group-title="★ Favoritos;General",Canal UOL (1080p)
+#EXTINF:-1 tvg-id="64b9370b409629000802d32b" group-title="★ Favoritos;Canais Abertos",Canal UOL (1080p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://video24.mais.uol.com.br/live/6146.m3u8
-#EXTINF:-1 tvg-id="679a973a97782f0008ff4bb6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Times_Brasil_CNBC_logo_2025.svg/960px-Times_Brasil_CNBC_logo_2025.svg.png" group-title="★ Favoritos;News",Times Brasil (720p)
+#EXTINF:-1 tvg-id="679a973a97782f0008ff4bb6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Times_Brasil_CNBC_logo_2025.svg/960px-Times_Brasil_CNBC_logo_2025.svg.png" group-title="★ Favoritos;Canais Abertos",Times Brasil (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_a_critica_1080p.br" tvg-logo="https://i.imgur.com/j51rBro.png" group-title="★ Favoritos;Undefined",TV A Critica (1080p)
+#EXTINF:-1 tvg-id="live.tv_a_critica_1080p.br" tvg-logo="https://i.imgur.com/j51rBro.png" group-title="★ Favoritos;Canais Abertos",TV A Critica (1080p)
 https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
 #EXTINF:-1 tvg-id="5f120f41b7d403000783a6d6" tvg-logo="https://images.pluto.tv/channels/5f120f41b7d403000783a6d6/colorLogoPNG.png" group-title="★ Favoritos;Pluto TV",Pluto TV Filmes Acao
 #KODIPROP:inputstream=inputstream.adaptive
@@ -64,7 +64,7 @@ https://jmp2.uk/plu-5fac52f142044f00078e2a51.m3u8
 #EXTINF:-1 tvg-id="5f32d2db0af67400077f29c4" group-title="★ Favoritos;Pluto TV",Pluto TV Esportes
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f32d2db0af67400077f29c4.m3u8
-#EXTINF:-1 tvg-id="66997e8d3a4ad20008e50be9" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="★ Favoritos;Sports",FIFA+ Portuguese (720p)
+#EXTINF:-1 tvg-id="66997e8d3a4ad20008e50be9" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="★ Favoritos;Canais Abertos",FIFA+ Portuguese (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="62545c0b002f4b0007688b61" tvg-logo="https://images.pluto.tv/channels/62545c0b002f4b0007688b61/colorLogoPNG.png" group-title="★ Favoritos;Pluto TV",Bob Esponja Calca Quadrada (720p)
@@ -73,17 +73,17 @@ https://jmp2.uk/plu-62545c0b002f4b0007688b61.m3u8
 #EXTINF:-1 tvg-id="6759eeb1bd523200083b4f29" tvg-logo="https://images.pluto.tv/channels/6759eeb1bd523200083b4f29/colorLogoPNG.png" group-title="★ Favoritos;Pluto TV",Avatar: A lenda de Aang
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-6759eeb1bd523200083b4f29.m3u8
-#EXTINF:-1 tvg-id="live.novo_tempo_720p.br" tvg-logo="" group-title="★ Favoritos;Religious",Novo Tempo (720p)
+#EXTINF:-1 tvg-id="live.novo_tempo_720p.br" tvg-logo="" group-title="★ Favoritos;Canais Abertos",Novo Tempo (720p)
 http://186.219.52.187/novo_tempo/index.m3u8
-#EXTINF:-1 tvg-id="live.boas_novas_1080p.br" tvg-logo="https://i.imgur.com/ZqhizdP.png" group-title="★ Favoritos;Undefined",Boas Novas (1080p)
+#EXTINF:-1 tvg-id="live.boas_novas_1080p.br" tvg-logo="https://i.imgur.com/ZqhizdP.png" group-title="★ Favoritos;Canais Abertos",Boas Novas (1080p)
 https://cdn.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8
-#EXTINF:-1 tvg-id="São.Paulo/SP..Rede.Gospel.br" tvg-logo="https://i.imgur.com/mttSwgO.png" group-title="★ Favoritos;Religious",Rede Gospel (1080p)
+#EXTINF:-1 tvg-id="São.Paulo/SP..Rede.Gospel.br" tvg-logo="https://i.imgur.com/mttSwgO.png" group-title="★ Favoritos;Canais Abertos",Rede Gospel (1080p)
 https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
-#EXTINF:-1 tvg-id="Rede.Brasil.HD.br" tvg-logo="https://i.imgur.com/TXJKwzZ.png" group-title="General",Rede Brasil (1080p)
+#EXTINF:-1 tvg-id="Rede.Brasil.HD.br" tvg-logo="https://i.imgur.com/TXJKwzZ.png" group-title="Canais Abertos",Rede Brasil (1080p)
 https://redebrasil.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="live.tv_grande_natal_hdtv_brasil_1080p.br" tvg-logo="https://i.imgur.com/MTuErdw.png" group-title="Entertainment",TV GRANDE NATAL HDTV BRASIL (1080p)
+#EXTINF:-1 tvg-id="live.tv_grande_natal_hdtv_brasil_1080p.br" tvg-logo="https://i.imgur.com/MTuErdw.png" group-title="Canais Abertos",TV GRANDE NATAL HDTV BRASIL (1080p)
 http://tvgrandenatalhd.duckdns.org:8080/hls/live.m3u8
-#EXTINF:-1 tvg-id="live.conectv_brasil_720p.br" tvg-logo="https://i.imgur.com/XN6jjMR.png" group-title="General",ConecTV Brasil (720p)
+#EXTINF:-1 tvg-id="live.conectv_brasil_720p.br" tvg-logo="https://i.imgur.com/XN6jjMR.png" group-title="Canais Abertos",ConecTV Brasil (720p)
 https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8
 #EXTINF:-1 tvg-id="5f120e94a5714d00074576a1" tvg-logo="https://images.pluto.tv/channels/5f120e94a5714d00074576a1/colorLogoPNG.png" group-title="Pluto TV",Pluto TV Cine Sucessos
 #KODIPROP:inputstream=inputstream.adaptive
@@ -112,131 +112,131 @@ https://jmp2.uk/plu-66aa67493a4ad2000806d91b.m3u8
 #EXTINF:-1 tvg-id="645951c0e94c38000802d2cb" tvg-logo="https://images.pluto.tv/channels/645951c0e94c38000802d2cb/colorLogoPNG_1767888119852.png" group-title="Pluto TV",Nickelodeon Toons (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-645951c0e94c38000802d2cb.m3u8
-#EXTINF:-1 tvg-id="live.tv_parana_turismo_720p_not_24_7.br" tvg-logo="https://i.imgur.com/I6pKoBd.png" group-title="Travel",TV Parana Turismo (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.tv_parana_turismo_720p_not_24_7.br" tvg-logo="https://i.imgur.com/I6pKoBd.png" group-title="Canais Abertos",TV Parana Turismo (720p) [Not 24/7]
 http://200.189.113.201/hls/tve.m3u8
-#EXTINF:-1 tvg-id="Canal.do.Boi.br" tvg-logo="https://i.imgur.com/pVM5MhS.png" group-title="Undefined",Canal do Boi (720p)
+#EXTINF:-1 tvg-id="Canal.do.Boi.br" tvg-logo="https://i.imgur.com/pVM5MhS.png" group-title="Canais Abertos",Canal do Boi (720p)
 http://170.83.16.50/CANAL_DO_BOI/index.m3u8
-#EXTINF:-1 tvg-id="São.Paulo/SP..ZooMoo.br" group-title="Kids",DumDum (720p)
+#EXTINF:-1 tvg-id="São.Paulo/SP..ZooMoo.br" group-title="Canais Abertos",DumDum (720p)
 http://186.219.52.187/zoomoo/index.m3u8
-#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.imgur.com/ZJgD38F.png" group-title="General",Rede TV! SD (720p)
+#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.imgur.com/ZJgD38F.png" group-title="Canais Abertos",Rede TV! SD (720p)
 http://170.83.16.50/REDE_TV/index.m3u8
-#EXTINF:-1 tvg-id="Futura.br" tvg-logo="https://i.imgur.com/LgynEBC.png" group-title="Education",Canal Futura (720p)
+#EXTINF:-1 tvg-id="Futura.br" tvg-logo="https://i.imgur.com/LgynEBC.png" group-title="Canais Abertos",Canal Futura (720p)
 http://170.83.16.50/FUTURA/index.m3u8
-#EXTINF:-1 tvg-id="live.canal_sete_1080p.br" tvg-logo="https://i.imgur.com/0cq0BPp.png" group-title="General",Canal Sete (1080p)
+#EXTINF:-1 tvg-id="live.canal_sete_1080p.br" tvg-logo="https://i.imgur.com/0cq0BPp.png" group-title="Canais Abertos",Canal Sete (1080p)
 http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8
-#EXTINF:-1 tvg-id="TV.Senado.br" tvg-logo="https://i.imgur.com/duy6waL.png" group-title="Undefined",TV Senado (Brazil) (720p)
+#EXTINF:-1 tvg-id="TV.Senado.br" tvg-logo="https://i.imgur.com/duy6waL.png" group-title="Canais Abertos",TV Senado (Brazil) (720p)
 http://170.83.16.50/TV_SENADO/index.m3u8
-#EXTINF:-1 tvg-id="TV.Justiça.br" tvg-logo="https://i.imgur.com/rOQKiMO.png" group-title="Undefined",TV Justica (720p)
+#EXTINF:-1 tvg-id="TV.Justiça.br" tvg-logo="https://i.imgur.com/rOQKiMO.png" group-title="Canais Abertos",TV Justica (720p)
 http://170.83.16.50/TV_JUSTICA/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_evangelizar_720p.br" tvg-logo="https://i.imgur.com/IrYR7Kp.png" group-title="Religious",TV Evangelizar (720p)
+#EXTINF:-1 tvg-id="live.tv_evangelizar_720p.br" tvg-logo="https://i.imgur.com/IrYR7Kp.png" group-title="Canais Abertos",TV Evangelizar (720p)
 http://170.83.16.50/TV_EVANGELIZAR/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_cancao_nova_720p.br" tvg-logo="https://i.imgur.com/OaM9hkH.png" group-title="Undefined",TV Cancao Nova (720p)
+#EXTINF:-1 tvg-id="live.tv_cancao_nova_720p.br" tvg-logo="https://i.imgur.com/OaM9hkH.png" group-title="Canais Abertos",TV Cancao Nova (720p)
 http://170.83.16.50/CANCAO_NOVA/index.m3u8
-#EXTINF:-1 tvg-id="live.rede_seculo_21_720p.br" tvg-logo="" group-title="Religious",Rede Seculo 21 (720p)
+#EXTINF:-1 tvg-id="live.rede_seculo_21_720p.br" tvg-logo="" group-title="Canais Abertos",Rede Seculo 21 (720p)
 http://186.219.52.187/seculo21/index.m3u8
-#EXTINF:-1 tvg-id="live.rede_familia_720p.br" tvg-logo="https://i.imgur.com/7KVFCrQ.png" group-title="Undefined",Rede Familia (720p)
+#EXTINF:-1 tvg-id="live.rede_familia_720p.br" tvg-logo="https://i.imgur.com/7KVFCrQ.png" group-title="Canais Abertos",Rede Familia (720p)
 http://186.219.52.187/rede_familia/index.m3u8
-#EXTINF:-1 tvg-id="TV.Brasil.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/TVE_Bahia_logo.svg/960px-TVE_Bahia_logo.svg.png" group-title="Undefined",TVE Bahia (1080p)
+#EXTINF:-1 tvg-id="TV.Brasil.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/TVE_Bahia_logo.svg/960px-TVE_Bahia_logo.svg.png" group-title="Canais Abertos",TVE Bahia (1080p)
 http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8
-#EXTINF:-1 tvg-id="live.nova_era_tv_1080p_not_24_7.br" tvg-logo="https://i.imgur.com/IK3F9Uq.png" group-title="Undefined",Nova Era TV (1080p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.nova_era_tv_1080p_not_24_7.br" tvg-logo="https://i.imgur.com/IK3F9Uq.png" group-title="Canais Abertos",Nova Era TV (1080p) [Not 24/7]
 http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8
-#EXTINF:-1 tvg-id="live.unisul_tv_720p.br" tvg-logo="https://i.imgur.com/N0TvAFz.png" group-title="Culture;Education",Unisul TV (720p)
+#EXTINF:-1 tvg-id="live.unisul_tv_720p.br" tvg-logo="https://i.imgur.com/N0TvAFz.png" group-title="Canais Abertos",Unisul TV (720p)
 https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token=
-#EXTINF:-1 tvg-id="Rede.Vida.br" tvg-logo="https://i.imgur.com/mP1qfp2.png" group-title="Religious",Rede Vida (720p)
+#EXTINF:-1 tvg-id="Rede.Vida.br" tvg-logo="https://i.imgur.com/mP1qfp2.png" group-title="Canais Abertos",Rede Vida (720p)
 http://46.151.196.223:14244
-#EXTINF:-1 tvg-id="live.tv_caravelas_1080p.br" tvg-logo="https://i.imgur.com/naVyW1Z.png" group-title="General",TV Caravelas (1080p)
+#EXTINF:-1 tvg-id="live.tv_caravelas_1080p.br" tvg-logo="https://i.imgur.com/naVyW1Z.png" group-title="Canais Abertos",TV Caravelas (1080p)
 https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8
-#EXTINF:-1 tvg-id="live.veja_tv_1080p.br" tvg-logo="https://i.imgur.com/n0pxHo4.png" group-title="News",VEJA+ TV (1080p)
+#EXTINF:-1 tvg-id="live.veja_tv_1080p.br" tvg-logo="https://i.imgur.com/n0pxHo4.png" group-title="Canais Abertos",VEJA+ TV (1080p)
 https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
-#EXTINF:-1 tvg-id="live.tv_guara_720p_not_24_7.br" tvg-logo="https://i.imgur.com/8PErNBT.png" group-title="Undefined",TV Guara (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.tv_guara_720p_not_24_7.br" tvg-logo="https://i.imgur.com/8PErNBT.png" group-title="Canais Abertos",TV Guara (720p) [Not 24/7]
 https://video02.logicahost.com.br/tvguara23/tvguara23/playlist.m3u8
-#EXTINF:-1 tvg-id="live.rede_minas_720p.br" tvg-logo="https://i.imgur.com/MtQWAHv.png" group-title="Education",Rede Minas (720p)
+#EXTINF:-1 tvg-id="live.rede_minas_720p.br" tvg-logo="https://i.imgur.com/MtQWAHv.png" group-title="Canais Abertos",Rede Minas (720p)
 https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8
-#EXTINF:-1 tvg-id="live.uma_tv.br" tvg-logo="https://i.imgur.com/m0RVb79.png" group-title="Entertainment",UMA TV
+#EXTINF:-1 tvg-id="live.uma_tv.br" tvg-logo="https://i.imgur.com/m0RVb79.png" group-title="Canais Abertos",UMA TV
 https://umatv.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="live.tv_cidade_verde_cuiaba.br" tvg-logo="https://i.imgur.com/e67h04h.png" http-referrer="https://www.tvcidadeverde.com.br" group-title="Undefined",TV Cidade Verde Cuiaba
+#EXTINF:-1 tvg-id="live.tv_cidade_verde_cuiaba.br" tvg-logo="https://i.imgur.com/e67h04h.png" http-referrer="https://www.tvcidadeverde.com.br" group-title="Canais Abertos",TV Cidade Verde Cuiaba
 https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_life_america_720p.br" tvg-logo="https://i.imgur.com/HZI0ilU.png" group-title="Culture",TV Life America (720p)
+#EXTINF:-1 tvg-id="live.tv_life_america_720p.br" tvg-logo="https://i.imgur.com/HZI0ilU.png" group-title="Canais Abertos",TV Life America (720p)
 https://streaming.cloudecast.com/hls/tvlifeamerica/index.m3u8
-#EXTINF:-1 tvg-id="live.canal_metropolitano_de_noticias.br" tvg-logo="https://i.imgur.com/G0x4xqa.png" group-title="News",Canal Metropolitano de Noticias
+#EXTINF:-1 tvg-id="live.canal_metropolitano_de_noticias.br" tvg-logo="https://i.imgur.com/G0x4xqa.png" group-title="Canais Abertos",Canal Metropolitano de Noticias
 https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tvideonews_720p_not_24_7.br" tvg-logo="https://i.imgur.com/vstHOYx.png" group-title="News",TVideoNews (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.tvideonews_720p_not_24_7.br" tvg-logo="https://i.imgur.com/vstHOYx.png" group-title="Canais Abertos",TVideoNews (720p) [Not 24/7]
 https://video01.logicahost.com.br/tvideonews/tvideonews/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_maanaim_720p_not_24_7.br" tvg-logo="https://i.imgur.com/PZhdHvf.png" group-title="Religious",TV Maanaim (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.tv_maanaim_720p_not_24_7.br" tvg-logo="https://i.imgur.com/PZhdHvf.png" group-title="Canais Abertos",TV Maanaim (720p) [Not 24/7]
 https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
-#EXTINF:-1 tvg-id="live.petlovers_tv_720p.br" tvg-logo="https://petloverstv.com.br/storage/357/config/yqP4nOugWRxRFCmgLqXF4gRKyM9ybsAOfHgUaqPt.png" group-title="Entertainment",Petlovers TV (720p)
+#EXTINF:-1 tvg-id="live.petlovers_tv_720p.br" tvg-logo="https://petloverstv.com.br/storage/357/config/yqP4nOugWRxRFCmgLqXF4gRKyM9ybsAOfHgUaqPt.png" group-title="Canais Abertos",Petlovers TV (720p)
 https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
-#EXTINF:-1 tvg-id="live.stz_tv_1080p.br" tvg-logo="https://i.imgur.com/SeF2I7q.png" group-title="Culture;News",STZ TV (1080p)
+#EXTINF:-1 tvg-id="live.stz_tv_1080p.br" tvg-logo="https://i.imgur.com/SeF2I7q.png" group-title="Canais Abertos",STZ TV (1080p)
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-12952/playlist/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_curuca_360p.br" tvg-logo="https://i.imgur.com/JdCKNZ4.png" group-title="Entertainment",TV Curuca (360p)
+#EXTINF:-1 tvg-id="live.tv_curuca_360p.br" tvg-logo="https://i.imgur.com/JdCKNZ4.png" group-title="Canais Abertos",TV Curuca (360p)
 https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8
-#EXTINF:-1 tvg-id="TV.Brasil.br" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="Culture;Education",TVE RS (1080p)
+#EXTINF:-1 tvg-id="TV.Brasil.br" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="Canais Abertos",TVE RS (1080p)
 https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tvcom_maceio_480p.br" tvg-logo="https://i.imgur.com/IE7IZzi.png" group-title="General",TVCOM Maceio (480p)
+#EXTINF:-1 tvg-id="live.tvcom_maceio_480p.br" tvg-logo="https://i.imgur.com/IE7IZzi.png" group-title="Canais Abertos",TVCOM Maceio (480p)
 https://srv5.zcast.com.br/tvcommaceio/tvcommaceio/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_sul_bahia_320p.br" tvg-logo="https://i.imgur.com/qM6nMWm.png" group-title="Undefined",TV Sul Bahia (320p)
+#EXTINF:-1 tvg-id="live.tv_sul_bahia_320p.br" tvg-logo="https://i.imgur.com/qM6nMWm.png" group-title="Canais Abertos",TV Sul Bahia (320p)
 https://live.cdn.upx.com/00046/myStream.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="live.catve_fm_720p_not_24_7.br" tvg-logo="https://i.imgur.com/w89yw36.png" group-title="General",Catve FM (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.catve_fm_720p_not_24_7.br" tvg-logo="https://i.imgur.com/w89yw36.png" group-title="Canais Abertos",Catve FM (720p) [Not 24/7]
 https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="live.fonte_tv.br" tvg-logo="https://i.imgur.com/7q2BmNc.png" group-title="Religious",Fonte TV
+#EXTINF:-1 tvg-id="live.fonte_tv.br" tvg-logo="https://i.imgur.com/7q2BmNc.png" group-title="Canais Abertos",Fonte TV
 https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8
-#EXTINF:-1 tvg-id="live.tvitape_720p.br" tvg-logo="https://i.imgur.com/XeqcwKe.png" group-title="General",TVitape (720p)
+#EXTINF:-1 tvg-id="live.tvitape_720p.br" tvg-logo="https://i.imgur.com/XeqcwKe.png" group-title="Canais Abertos",TVitape (720p)
 https://stream01.msolutionbrasil.com.br/hls/tvitape/live.m3u8
-#EXTINF:-1 tvg-id="live.l_ke_1080p.br" tvg-logo="https://i.imgur.com/chHsCzB.png" group-title="Undefined",L!ke (1080p)
+#EXTINF:-1 tvg-id="live.l_ke_1080p.br" tvg-logo="https://i.imgur.com/chHsCzB.png" group-title="Canais Abertos",L!ke (1080p)
 https://cnl-cl.otteravision.com/cnl/cl_h265/cl_h265.m3u8
-#EXTINF:-1 tvg-id="live.tv_brusque_720p.br" tvg-logo="https://i.imgur.com/J2EAZPS.png" group-title="News",TV Brusque (720p)
+#EXTINF:-1 tvg-id="live.tv_brusque_720p.br" tvg-logo="https://i.imgur.com/J2EAZPS.png" group-title="Canais Abertos",TV Brusque (720p)
 https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8
-#EXTINF:-1 tvg-id="live.gospel_movie_tv_360p.br" tvg-logo="https://i.imgur.com/cQN3nWt.png" group-title="Religious",Gospel Movie TV (360p)
+#EXTINF:-1 tvg-id="live.gospel_movie_tv_360p.br" tvg-logo="https://i.imgur.com/cQN3nWt.png" group-title="Canais Abertos",Gospel Movie TV (360p)
 https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8
-#EXTINF:-1 tvg-id="live.araruna_tv_614p.br" tvg-logo="https://i.imgur.com/jl39ula.png" group-title="General",Araruna TV (614p)
+#EXTINF:-1 tvg-id="live.araruna_tv_614p.br" tvg-logo="https://i.imgur.com/jl39ula.png" group-title="Canais Abertos",Araruna TV (614p)
 https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_ufop_1080p.br" tvg-logo="https://raw.githubusercontent.com/daniloroxette/tvufop/refs/heads/main/images/tvufop_logo.png" group-title="Culture;Education;Public",TV UFOP (1080p)
+#EXTINF:-1 tvg-id="live.tv_ufop_1080p.br" tvg-logo="https://raw.githubusercontent.com/daniloroxette/tvufop/refs/heads/main/images/tvufop_logo.png" group-title="Canais Abertos",TV UFOP (1080p)
 https://app.tvufop.com.br/hls/tvufop.m3u8
-#EXTINF:-1 tvg-id="live.tvnbn_720p.br" tvg-logo="https://i.imgur.com/zoHBxn1.png" group-title="General",TVNBN (720p)
+#EXTINF:-1 tvg-id="live.tvnbn_720p.br" tvg-logo="https://i.imgur.com/zoHBxn1.png" group-title="Canais Abertos",TVNBN (720p)
 https://cdn.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8
-#EXTINF:-1 tvg-id="live.catve_master_tv_720p_not_24_7.br" tvg-logo="https://i.imgur.com/4m7Iazm.png" group-title="General",Catve Master TV (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.catve_master_tv_720p_not_24_7.br" tvg-logo="https://i.imgur.com/4m7Iazm.png" group-title="Canais Abertos",Catve Master TV (720p) [Not 24/7]
 https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_padre_cicero_720p.br" tvg-logo="https://i.imgur.com/Y7b29VG.png" group-title="Religious",TV Padre Cicero (720p)
+#EXTINF:-1 tvg-id="live.tv_padre_cicero_720p.br" tvg-logo="https://i.imgur.com/Y7b29VG.png" group-title="Canais Abertos",TV Padre Cicero (720p)
 https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_mega_brejo_1080i.br" tvg-logo="https://i.postimg.cc/C57vfsDw/Whats-App-Image-2026-11-30-at-21-30-08.jpg" group-title="Entertainment",TV Mega Brejo (1080i)
+#EXTINF:-1 tvg-id="live.tv_mega_brejo_1080i.br" tvg-logo="https://i.postimg.cc/C57vfsDw/Whats-App-Image-2026-11-30-at-21-30-08.jpg" group-title="Canais Abertos",TV Mega Brejo (1080i)
 https://video11.logicahost.com.br/megabrejo/megabrejo/playlist.m3u8
-#EXTINF:-1 tvg-id="live.amazon_sat_1080p.br" tvg-logo="https://i.imgur.com/7rjCS5i.png" group-title="Undefined",Amazon Sat (1080p)
+#EXTINF:-1 tvg-id="live.amazon_sat_1080p.br" tvg-logo="https://i.imgur.com/7rjCS5i.png" group-title="Canais Abertos",Amazon Sat (1080p)
 https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_alianca_catarinense_720p.br" tvg-logo="https://i.imgur.com/eqmOhtP.png" group-title="General",TV Alianca Catarinense (720p)
+#EXTINF:-1 tvg-id="live.tv_alianca_catarinense_720p.br" tvg-logo="https://i.imgur.com/eqmOhtP.png" group-title="Canais Abertos",TV Alianca Catarinense (720p)
 https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8
-#EXTINF:-1 tvg-id="live.catve2_720p.br" tvg-logo="https://i.imgur.com/qiVfsfB.png" group-title="General",Catve2 (720p)
+#EXTINF:-1 tvg-id="live.catve2_720p.br" tvg-logo="https://i.imgur.com/qiVfsfB.png" group-title="Canais Abertos",Catve2 (720p)
 https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_universal_480p.br" tvg-logo="https://i.imgur.com/TIsk5zN.png" group-title="Religious",TV Universal (480p)
+#EXTINF:-1 tvg-id="live.tv_universal_480p.br" tvg-logo="https://i.imgur.com/TIsk5zN.png" group-title="Canais Abertos",TV Universal (480p)
 https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_marajoara_720p.br" tvg-logo="https://i.imgur.com/9d9vBN7.png" group-title="General",TV Marajoara (720p)
+#EXTINF:-1 tvg-id="live.tv_marajoara_720p.br" tvg-logo="https://i.imgur.com/9d9vBN7.png" group-title="Canais Abertos",TV Marajoara (720p)
 https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_passo_fundo_720p.br" tvg-logo="https://i.imgur.com/QFE6TiV.png" group-title="General",TV Passo Fundo (720p)
+#EXTINF:-1 tvg-id="live.tv_passo_fundo_720p.br" tvg-logo="https://i.imgur.com/QFE6TiV.png" group-title="Canais Abertos",TV Passo Fundo (720p)
 https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_guarapari_720p.br" tvg-logo="https://i.imgur.com/eDNzwK0.png" http-referrer="https://tvguarapari.com/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36" group-title="General",TV Guarapari (720p)
+#EXTINF:-1 tvg-id="live.tv_guarapari_720p.br" tvg-logo="https://i.imgur.com/eDNzwK0.png" http-referrer="https://tvguarapari.com/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36" group-title="Canais Abertos",TV Guarapari (720p)
 https://video.welltecnologia.com.br/tvguarapari/tvguarapari/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_petropolis_720p.br" group-title="General",TV Petropolis (720p)
+#EXTINF:-1 tvg-id="live.tv_petropolis_720p.br" group-title="Canais Abertos",TV Petropolis (720p)
 https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_mais_marica_1080p.br" tvg-logo="https://i.imgur.com/lgCRX7q.png" group-title="General",TV Mais Marica (1080p)
+#EXTINF:-1 tvg-id="live.tv_mais_marica_1080p.br" tvg-logo="https://i.imgur.com/lgCRX7q.png" group-title="Canais Abertos",TV Mais Marica (1080p)
 https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_clube_720p.br" tvg-logo="https://i.imgur.com/CpXjcyE.png" group-title="Undefined",TV Clube (720p)
+#EXTINF:-1 tvg-id="live.tv_clube_720p.br" tvg-logo="https://i.imgur.com/CpXjcyE.png" group-title="Canais Abertos",TV Clube (720p)
 https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_vila_real_720p.br" tvg-logo="https://i.imgur.com/Z1uWe7g.png" group-title="Undefined",TV Vila Real (720p)
+#EXTINF:-1 tvg-id="live.tv_vila_real_720p.br" tvg-logo="https://i.imgur.com/Z1uWe7g.png" group-title="Canais Abertos",TV Vila Real (720p)
 https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
-#EXTINF:-1 tvg-id="live.o_dia_tv_450p.br" tvg-logo="https://i.imgur.com/1LUbAVP.png" group-title="General",O Dia TV (450p)
+#EXTINF:-1 tvg-id="live.o_dia_tv_450p.br" tvg-logo="https://i.imgur.com/1LUbAVP.png" group-title="Canais Abertos",O Dia TV (450p)
 https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
-#EXTINF:-1 tvg-id="live.bem_mais_tv_1080p.br" tvg-logo="https://bemmaistv.com.br/wp-content/uploads/2025/08/0LASAmOtt4-150x150.jpg" http-referrer="https://bemmaistv.com.br/" group-title="Culture;Education",Bem Mais TV (1080p)
+#EXTINF:-1 tvg-id="live.bem_mais_tv_1080p.br" tvg-logo="https://bemmaistv.com.br/wp-content/uploads/2025/08/0LASAmOtt4-150x150.jpg" http-referrer="https://bemmaistv.com.br/" group-title="Canais Abertos",Bem Mais TV (1080p)
 https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
-#EXTINF:-1 tvg-id="live.mytime_movie_network_brazil_720p.br" tvg-logo="https://i.imgur.com/aiGQtzI.png" group-title="Movies",MyTime Movie Network (Brazil) (720p)
+#EXTINF:-1 tvg-id="live.mytime_movie_network_brazil_720p.br" tvg-logo="https://i.imgur.com/aiGQtzI.png" group-title="Canais Abertos",MyTime Movie Network (Brazil) (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="live.com_brasil_720p.br" tvg-logo="https://i.imgur.com/GrjGwKM.png" group-title="General",COM Brasil (720p)
+#EXTINF:-1 tvg-id="live.com_brasil_720p.br" tvg-logo="https://i.imgur.com/GrjGwKM.png" group-title="Canais Abertos",COM Brasil (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/NewCo/New_Brasil_BR/New_Brasil.m3u8
-#EXTINF:-1 tvg-id="live.maisum_720p.br" tvg-logo="https://i.ibb.co/ZRDvqJcf/Logo-Mais-Um-original-sem-fundo.png" group-title="Entertainment;General;Movies;Music",+MaisUm (720p)
+#EXTINF:-1 tvg-id="live.maisum_720p.br" tvg-logo="https://i.ibb.co/ZRDvqJcf/Logo-Mais-Um-original-sem-fundo.png" group-title="Canais Abertos",+MaisUm (720p)
 https://stream.ichibansys.com:3230/hybrid/play.m3u8
-#EXTINF:-1 tvg-id="live.conecta_mais_tv_720p.br" tvg-logo="https://i.imgur.com/qHwTWlz.png" group-title="Entertainment",Conecta Mais TV (720p)
+#EXTINF:-1 tvg-id="live.conecta_mais_tv_720p.br" tvg-logo="https://i.imgur.com/qHwTWlz.png" group-title="Canais Abertos",Conecta Mais TV (720p)
 https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8
-#EXTINF:-1 tvg-id="67813f3162bf016db944c9ab" tvg-logo="https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png" group-title="Outdoor;Sports",Red Bull TV BR (1080p)
+#EXTINF:-1 tvg-id="67813f3162bf016db944c9ab" tvg-logo="https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png" group-title="Canais Abertos",Red Bull TV BR (1080p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="69162ad79505d0f3b1ebf07d" tvg-logo="https://images.pluto.tv/channels/69162ad79505d0f3b1ebf07d/colorLogoPNG_1766066212478.png" group-title="Pluto TV",Jornada nas Estrelas: A Nova Geracao
@@ -254,14 +254,14 @@ https://jmp2.uk/plu-6474ab5cdc7a760008745008.m3u8
 #EXTINF:-1 tvg-id="691627e4a29a6123e400b3e0" tvg-logo="https://images.pluto.tv/channels/691627e4a29a6123e400b3e0/colorLogoPNG_1764878235665.png" group-title="Pluto TV",Pluto TV Series Novelescas
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-691627e4a29a6123e400b3e0.m3u8
-#EXTINF:-1 tvg-id="live.adesso_tv_720p.br" tvg-logo="https://i.imgur.com/KgetM8j.png" group-title="General",Adesso TV (720p)
+#EXTINF:-1 tvg-id="live.adesso_tv_720p.br" tvg-logo="https://i.imgur.com/KgetM8j.png" group-title="Canais Abertos",Adesso TV (720p)
 https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
 #EXTINF:-1 tvg-id="61b790b985706b00072cb797" tvg-logo="https://i.imgur.com/Pvid2iH.png" group-title="Pluto TV",Adrenalina Pura TV Brazil
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-61b790b985706b00072cb797.m3u8
-#EXTINF:-1 tvg-id="live.angel_tv_portuguese_720p.br" tvg-logo="https://i.imgur.com/qKLEGU7.png" group-title="Religious",Angel TV Portuguese (720p)
+#EXTINF:-1 tvg-id="live.angel_tv_portuguese_720p.br" tvg-logo="https://i.imgur.com/qKLEGU7.png" group-title="Canais Abertos",Angel TV Portuguese (720p)
 https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8
-#EXTINF:-1 tvg-id="live.aratu_on_1080p.br" tvg-logo="https://i.imgur.com/Ht4jCab.png" group-title="News",Aratu On (1080p)
+#EXTINF:-1 tvg-id="live.aratu_on_1080p.br" tvg-logo="https://i.imgur.com/Ht4jCab.png" group-title="Canais Abertos",Aratu On (1080p)
 https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8
 #EXTINF:-1 tvg-id="5ff768b6a4c8b80008498610" tvg-logo="https://images.pluto.tv/channels/5ff768b6a4c8b80008498610/colorLogoPNG_1756804608228.png" group-title="Pluto TV",BET Pluto TV BR
 #KODIPROP:inputstream=inputstream.adaptive
@@ -269,11 +269,11 @@ https://jmp2.uk/plu-5ff768b6a4c8b80008498610.m3u8
 #EXTINF:-1 tvg-id="666c9c60a7efd40008f552f0" tvg-logo="https://i.imgur.com/pOUY2Uz.png" group-title="Pluto TV",BM&C News (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-666c9c60a7efd40008f552f0.m3u8
-#EXTINF:-1 tvg-id="live.canal_38_720p.br" tvg-logo="https://i.imgur.com/co7TCWC.png" group-title="News",Canal 38 (720p)
+#EXTINF:-1 tvg-id="live.canal_38_720p.br" tvg-logo="https://i.imgur.com/co7TCWC.png" group-title="Canais Abertos",Canal 38 (720p)
 https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8
-#EXTINF:-1 tvg-id="live.chroma_tv_480p.br" tvg-logo="https://i.imgur.com/SnaIMgj.png" group-title="Entertainment",Chroma TV (480p)
+#EXTINF:-1 tvg-id="live.chroma_tv_480p.br" tvg-logo="https://i.imgur.com/SnaIMgj.png" group-title="Canais Abertos",Chroma TV (480p)
 https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8
-#EXTINF:-1 tvg-id="live.classique_tv_360p.br" tvg-logo="https://i.imgur.com/rHxcraT.png" group-title="Movies",Classique TV (360p)
+#EXTINF:-1 tvg-id="live.classique_tv_360p.br" tvg-logo="https://i.imgur.com/rHxcraT.png" group-title="Canais Abertos",Classique TV (360p)
 https://stmv1.srvif.com/classique/classique/playlist.m3u8
 #EXTINF:-1 tvg-id="5f357e91b18f0b00073583d2" tvg-logo="https://images.pluto.tv/channels/5f357e91b18f0b00073583d2/colorLogoPNG.png" group-title="Pluto TV",Comedy Central Pluto TV BR
 #KODIPROP:inputstream=inputstream.adaptive
@@ -281,14 +281,14 @@ https://jmp2.uk/plu-5f357e91b18f0b00073583d2.m3u8
 #EXTINF:-1 tvg-id="609ae66b359b270007869ff1" tvg-logo="https://images.pluto.tv/channels/609ae66b359b270007869ff1/colorLogoPNG_1733160636316.png" group-title="Pluto TV",Comedy Central South Park
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-609ae66b359b270007869ff1.m3u8
-#EXTINF:-1 tvg-id="live.conexao_tv_720p.br" tvg-logo="https://i.imgur.com/CJ9SPsZ.png" group-title="General",Conexao TV (720p)
+#EXTINF:-1 tvg-id="live.conexao_tv_720p.br" tvg-logo="https://i.imgur.com/CJ9SPsZ.png" group-title="Canais Abertos",Conexao TV (720p)
 https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="63eb9c5351f5d000085e8d7e" tvg-logo="https://images.pluto.tv/channels/63eb9c5351f5d000085e8d7e/colorLogoPNG.png" group-title="Pluto TV",CSI: Miami BR
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-63eb9c5351f5d000085e8d7e.m3u8
-#EXTINF:-1 tvg-id="live.demais_tv_720p.br" tvg-logo="https://i.imgur.com/Md3xibE.png" group-title="General",Demais TV (720p)
+#EXTINF:-1 tvg-id="live.demais_tv_720p.br" tvg-logo="https://i.imgur.com/Md3xibE.png" group-title="Canais Abertos",Demais TV (720p)
 https://stmv1.samcast.com.br/demaistv6503/demaistv6503/playlist.m3u8
-#EXTINF:-1 tvg-id="live.despertar_tv_720p.br" tvg-logo="https://res.cloudinary.com/dpkehkbpv/image/upload/v1721839192/logo/mixtv/despertar_tv_ieb2l3.png" group-title="Religious",Despertar TV (720p)
+#EXTINF:-1 tvg-id="live.despertar_tv_720p.br" tvg-logo="https://res.cloudinary.com/dpkehkbpv/image/upload/v1721839192/logo/mixtv/despertar_tv_ieb2l3.png" group-title="Canais Abertos",Despertar TV (720p)
 https://br.conectmy.com.br/DespertarTV/index.m3u8
 #EXTINF:-1 tvg-id="638df93ae2f2a3000737c168" tvg-logo="https://images.pluto.tv/channels/638df93ae2f2a3000737c168/colorLogoPNG.png" group-title="Pluto TV",Detetives Medicos
 #KODIPROP:inputstream=inputstream.adaptive
@@ -296,26 +296,26 @@ https://jmp2.uk/plu-638df93ae2f2a3000737c168.m3u8
 #EXTINF:-1 tvg-id="61f1d27a189ed10007b7393e" tvg-logo="https://i.imgur.com/jkmouY3.png" group-title="Pluto TV",Diff'rent Strokes Arnold
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-61f1d27a189ed10007b7393e.m3u8
-#EXTINF:-1 tvg-id="live.elytv_360p.br" tvg-logo="https://i.imgur.com/1eHNe91.png" group-title="Entertainment",ElyTV (360p)
+#EXTINF:-1 tvg-id="live.elytv_360p.br" tvg-logo="https://i.imgur.com/1eHNe91.png" group-title="Canais Abertos",ElyTV (360p)
 https://stmv1.srvsite.com/ely/ely/playlist.m3u8
-#EXTINF:-1 tvg-id="live.eutv_720p.br" tvg-logo="https://i.imgur.com/8PxpamC.png" group-title="General",EUTV (720p)
+#EXTINF:-1 tvg-id="live.eutv_720p.br" tvg-logo="https://i.imgur.com/8PxpamC.png" group-title="Canais Abertos",EUTV (720p)
 https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
 #EXTINF:-1 tvg-id="5f5141c1605ddf000748eb1b" tvg-logo="https://i.imgur.com/VIpQJxL.png" group-title="Pluto TV",FailArmy Brazil
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f5141c1605ddf000748eb1b.m3u8
-#EXTINF:-1 tvg-id="live.fala_litoral_480p.br" tvg-logo="https://i.imgur.com/NF6PL8O.png" group-title="General",Fala Litoral (480p)
+#EXTINF:-1 tvg-id="live.fala_litoral_480p.br" tvg-logo="https://i.imgur.com/NF6PL8O.png" group-title="Canais Abertos",Fala Litoral (480p)
 https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8
 #EXTINF:-1 tvg-id="5f171d3442a0500007362f22" tvg-logo="https://images.pluto.tv/channels/5f171d3442a0500007362f22/colorLogoPNG.png" group-title="Pluto TV",Filmes Suspense
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f171d3442a0500007362f22.m3u8
-#EXTINF:-1 tvg-id="live.gospel_cartoon_360p.br" tvg-logo="https://i.imgur.com/yxjPno5.png" group-title="Religious",Gospel Cartoon (360p)
+#EXTINF:-1 tvg-id="live.gospel_cartoon_360p.br" tvg-logo="https://i.imgur.com/yxjPno5.png" group-title="Canais Abertos",Gospel Cartoon (360p)
 https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8
 #EXTINF:-1 tvg-id="live.icarly.br" tvg-logo="https://images.pluto.tv/channels/620ff46e0a576e0007dc2f89/colorLogoPNG.png" group-title="Pluto TV",iCarly
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-620ff46e0a576e0007dc2f89.m3u8
-#EXTINF:-1 tvg-id="live.istv_brazil_720p_not_24_7.br" tvg-logo="https://i.imgur.com/RUKVrOH.png" group-title="Education",ISTV (Brazil) (720p) [Not 24/7]
+#EXTINF:-1 tvg-id="live.istv_brazil_720p_not_24_7.br" tvg-logo="https://i.imgur.com/RUKVrOH.png" group-title="Canais Abertos",ISTV (Brazil) (720p) [Not 24/7]
 https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8
-#EXTINF:-1 tvg-id="live.j3news_tv.br" tvg-logo="https://i.imgur.com/lezIQyL.png" group-title="News",J3NEWS TV
+#EXTINF:-1 tvg-id="live.j3news_tv.br" tvg-logo="https://i.imgur.com/lezIQyL.png" group-title="Canais Abertos",J3NEWS TV
 https://video01.brascast.com/d92ebb4f/d92ebb4f/playlist.m3u8
 #EXTINF:-1 tvg-id="69162af591700f4c4c135c95" tvg-logo="https://images.pluto.tv/channels/69162af591700f4c4c135c95/colorLogoPNG_1766066526851.png" group-title="Pluto TV",Jornada nas Estrelas: Deep Space Nine
 #KODIPROP:inputstream=inputstream.adaptive
@@ -326,9 +326,9 @@ https://jmp2.uk/plu-69162b1ef189e235142b17ab.m3u8
 #EXTINF:-1 tvg-id="5ffcc5130fd98c0007f2e216" tvg-logo="https://images.pluto.tv/channels/5ffcc5130fd98c0007f2e216/colorLogoPNG.png" group-title="Pluto TV",Kenan & Kel BR
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5ffcc5130fd98c0007f2e216.m3u8
-#EXTINF:-1 tvg-id="live.kuriakos_kids_1080p.br" tvg-logo="https://i.imgur.com/SRX6EPY.png" group-title="Animation;Kids;Religious",Kuriakos Kids (1080p)
+#EXTINF:-1 tvg-id="live.kuriakos_kids_1080p.br" tvg-logo="https://i.imgur.com/SRX6EPY.png" group-title="Canais Abertos",Kuriakos Kids (1080p)
 https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="live.loading_720p.br" tvg-logo="https://i.imgur.com/R0aflu1.png" group-title="Entertainment",Loading (720p)
+#EXTINF:-1 tvg-id="live.loading_720p.br" tvg-logo="https://i.imgur.com/R0aflu1.png" group-title="Canais Abertos",Loading (720p)
 https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8
 #EXTINF:-1 tvg-id="63eb9dc84e83e70008abea92" tvg-logo="https://images.pluto.tv/channels/63eb9dc84e83e70008abea92/colorLogoPNG.png" group-title="Pluto TV",MacGyver
 #KODIPROP:inputstream=inputstream.adaptive
@@ -402,7 +402,7 @@ https://jmp2.uk/plu-63221bafdc6e110007b50270.m3u8
 #EXTINF:-1 tvg-id="624b1c8d4321e200073ee421" tvg-logo="https://i.imgur.com/XsvbAWR.png" group-title="Pluto TV",One Piece BR
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-624b1c8d4321e200073ee421.m3u8
-#EXTINF:-1 tvg-id="live.plenitude_tv_1080p.br" tvg-logo="" group-title="Religious",Plenitude TV (1080p)
+#EXTINF:-1 tvg-id="live.plenitude_tv_1080p.br" tvg-logo="" group-title="Canais Abertos",Plenitude TV (1080p)
 https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8
 #EXTINF:-1 tvg-id="6806d65e84f24b70109485fa" tvg-logo="https://images.pluto.tv/channels/6806d65e84f24b70109485fa/colorLogoPNG_1746817107468.png" group-title="Pluto TV",Pluto TV Aliens
 #KODIPROP:inputstream=inputstream.adaptive
@@ -488,28 +488,28 @@ https://jmp2.uk/plu-6014761dfb91870008ea6463.m3u8
 #EXTINF:-1 tvg-id="5f32d4d9ec194100070c7449" tvg-logo="https://images.pluto.tv/channels/5f32d4d9ec194100070c7449/colorLogoPNG_1732044921019.png" group-title="Pluto TV",Pluto TV Vida Real
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f32d4d9ec194100070c7449.m3u8
-#EXTINF:-1 tvg-id="live.primer_tv_1080p.br" tvg-logo="https://i.imgur.com/PMptSP3.png" group-title="General",Primer TV (1080p)
+#EXTINF:-1 tvg-id="live.primer_tv_1080p.br" tvg-logo="https://i.imgur.com/PMptSP3.png" group-title="Canais Abertos",Primer TV (1080p)
 http://200.194.238.229:8383/live/primer/playlist.m3u8
 #EXTINF:-1 tvg-id="61bb72a7bf8c520007a8fd27" tvg-logo="https://i.imgur.com/0PkyJ3U.png" group-title="Pluto TV",Pronto-socorro: Historias De Emergencia
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-61bb72a7bf8c520007a8fd27.m3u8
-#EXTINF:-1 tvg-id="live.rede_meio_norte_720p.br" tvg-logo="https://i.imgur.com/KVdTi0M.png" group-title="Undefined",Rede Meio Norte (720p)
+#EXTINF:-1 tvg-id="live.rede_meio_norte_720p.br" tvg-logo="https://i.imgur.com/KVdTi0M.png" group-title="Canais Abertos",Rede Meio Norte (720p)
 https://maystreaming.cloudecast.com/redemeio/index.m3u8
-#EXTINF:-1 tvg-id="live.rede_sptv_360p.br" tvg-logo="https://i.imgur.com/kh3LGAP.png" group-title="General",Rede SPTV (360p)
+#EXTINF:-1 tvg-id="live.rede_sptv_360p.br" tvg-logo="https://i.imgur.com/kh3LGAP.png" group-title="Canais Abertos",Rede SPTV (360p)
 https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8
-#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.ibb.co/F0Tm2WP/2103f4c07b851d64b4c96955765a9a95.png" group-title="General",Rede TV! Mais (720p)
+#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.ibb.co/F0Tm2WP/2103f4c07b851d64b4c96955765a9a95.png" group-title="Canais Abertos",Rede TV! Mais (720p)
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
-#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.imgur.com/D8R0Af4.png" group-title="General",RedeTV! Parana (1080p)
+#EXTINF:-1 tvg-id="Rede.TV.br" tvg-logo="https://i.imgur.com/D8R0Af4.png" group-title="Canais Abertos",RedeTV! Parana (1080p)
 https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8
-#EXTINF:-1 tvg-id="São.Paulo/SP..RIT.TV.br" tvg-logo="https://i.imgur.com/Unjs1wi.png" group-title="Religious",RIT TV (1080p)
+#EXTINF:-1 tvg-id="São.Paulo/SP..RIT.TV.br" tvg-logo="https://i.imgur.com/Unjs1wi.png" group-title="Canais Abertos",RIT TV (1080p)
 https://acesso.ecast.site:3648/live/ritlive.m3u8
-#EXTINF:-1 tvg-id="live.sbt_news_720p.br" group-title="News",SBT News (720p)
+#EXTINF:-1 tvg-id="live.sbt_news_720p.br" group-title="Canais Abertos",SBT News (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
 #EXTINF:-1 tvg-id="6298bd10d88ef000073f16b7" tvg-logo="https://images.pluto.tv/channels/6298bd10d88ef000073f16b7/colorLogoPNG.png" group-title="Pluto TV",Smithsonian Channel Pluto TV
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-6298bd10d88ef000073f16b7.m3u8
-#EXTINF:-1 tvg-id="live.sou_tv_720p.br" tvg-logo="https://i.ibb.co/8cKmCNm/ezgif-com-gif-maker.png" group-title="General",SOU TV (720p)
+#EXTINF:-1 tvg-id="live.sou_tv_720p.br" tvg-logo="https://i.ibb.co/8cKmCNm/ezgif-com-gif-maker.png" group-title="Canais Abertos",SOU TV (720p)
 https://video10.logicahost.com.br/soutv/soutv/playlist.m3u8
 #EXTINF:-1 tvg-id="65df71008b24c80008f04281" tvg-logo="https://images.pluto.tv/channels/65df71008b24c80008f04281/colorLogoPNG.png" group-title="Pluto TV",South Park: Colecao Cartman
 #KODIPROP:inputstream=inputstream.adaptive
@@ -529,7 +529,7 @@ https://jmp2.uk/plu-5f99ac4fded33000078f29ab.m3u8
 #EXTINF:-1 tvg-id="live.tastemade_brasil_720p.br" tvg-logo="https://i.imgur.com/FPy4zF4.png" group-title="Pluto TV",Tastemade Brasil (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5fd1419a3b4f4b000773ba85.m3u8
-#EXTINF:-1 tvg-id="live.tcm_10_hd_1080p.br" tvg-logo="https://i.imgur.com/aMuMVvB.png" group-title="News",TCM 10 HD (1080p)
+#EXTINF:-1 tvg-id="live.tcm_10_hd_1080p.br" tvg-logo="https://i.imgur.com/aMuMVvB.png" group-title="Canais Abertos",TCM 10 HD (1080p)
 https://live.tcm10.com.br/tcm10hd/stream.m3u8
 #EXTINF:-1 tvg-id="5f515ebac01c0f00080e8439" tvg-logo="https://i.imgur.com/yH7n2dF.png" group-title="Pluto TV",The Pet Collective Brazil (720p)
 #KODIPROP:inputstream=inputstream.adaptive
@@ -537,43 +537,43 @@ https://jmp2.uk/plu-5f515ebac01c0f00080e8439.m3u8
 #EXTINF:-1 tvg-id="5ff609de50ab210008025c1b" tvg-logo="https://i.imgur.com/tWpjXtl.png" group-title="Pluto TV",Tokusato
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5ff609de50ab210008025c1b.m3u8
-#EXTINF:-1 tvg-id="live.trace_brazuca_hd_1080p.br" tvg-logo="https://i.imgur.com/DFBocPu.png" group-title="Music",Trace Brazuca HD (1080p)
+#EXTINF:-1 tvg-id="live.trace_brazuca_hd_1080p.br" tvg-logo="https://i.imgur.com/DFBocPu.png" group-title="Canais Abertos",Trace Brazuca HD (1080p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8
 #EXTINF:-1 tvg-id="5f997e44949bc70007a6941e" tvg-logo="https://i.imgur.com/nrvPPrW.png" group-title="Pluto TV",Turma da Monica (720p)
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-5f997e44949bc70007a6941e.m3u8
-#EXTINF:-1 tvg-id="live.tv_aldeia_720p.br" tvg-logo="https://i.imgur.com/rsfnv4Z.png" group-title="General",TV Aldeia (720p)
+#EXTINF:-1 tvg-id="live.tv_aldeia_720p.br" tvg-logo="https://i.imgur.com/rsfnv4Z.png" group-title="Canais Abertos",TV Aldeia (720p)
 https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_alternativa_410p.br" tvg-logo="https://i.imgur.com/wM9xXhc.png" group-title="General",TV Alternativa (410p)
+#EXTINF:-1 tvg-id="live.tv_alternativa_410p.br" tvg-logo="https://i.imgur.com/wM9xXhc.png" group-title="Canais Abertos",TV Alternativa (410p)
 https://stmv5.samcast.com.br/wagner7919/wagner7919/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_brics_portuguese_1080p.br" tvg-logo="https://i.imgur.com/vLpm8tN.png" group-title="General",TV BRICS Portuguese (1080p)
+#EXTINF:-1 tvg-id="live.tv_brics_portuguese_1080p.br" tvg-logo="https://i.imgur.com/vLpm8tN.png" group-title="Canais Abertos",TV BRICS Portuguese (1080p)
 https://porbrics.mediacdn.ru/cdn/brics/portuguese/playlist.m3u8
-#EXTINF:-1 tvg-id="São.Paulo/SP..TV.Câmara.br" tvg-logo="https://i.imgur.com/Sdou1Ab.png" group-title="Legislative",TV Camara (Brazil) (1080p)
+#EXTINF:-1 tvg-id="São.Paulo/SP..TV.Câmara.br" tvg-logo="https://i.imgur.com/Sdou1Ab.png" group-title="Canais Abertos",TV Camara (Brazil) (1080p)
 https://stream3.camara.gov.br/tv1/manifest.m3u8
-#EXTINF:-1 tvg-id="live.tv_comunitaria_360p.br" tvg-logo="https://i.imgur.com/uxefHY3.png" group-title="General",TV Comunitaria (360p)
+#EXTINF:-1 tvg-id="live.tv_comunitaria_360p.br" tvg-logo="https://i.imgur.com/uxefHY3.png" group-title="Canais Abertos",TV Comunitaria (360p)
 https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
-#EXTINF:-1 tvg-id="live.tv_difusao_720p.br" group-title="General",TV Difusao (720p)
+#EXTINF:-1 tvg-id="live.tv_difusao_720p.br" group-title="Canais Abertos",TV Difusao (720p)
 https://tvdsoultv.acessaradios.com.br/tvdsoultv/tvdsoultv.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="TV.Gazeta.br" tvg-logo="https://i.imgur.com/0sksWse.png" group-title="Undefined",TV Gazeta (720p)
+#EXTINF:-1 tvg-id="TV.Gazeta.br" tvg-logo="https://i.imgur.com/0sksWse.png" group-title="Canais Abertos",TV Gazeta (720p)
 http://186.219.52.187/gazeta/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_mana_brasil_1080p.br" tvg-logo="https://i.imgur.com/AFb712e.png" group-title="Religious",TV Mana Brasil (1080p)
+#EXTINF:-1 tvg-id="live.tv_mana_brasil_1080p.br" tvg-logo="https://i.imgur.com/AFb712e.png" group-title="Canais Abertos",TV Mana Brasil (1080p)
 https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_pai_eterno_720p.br" tvg-logo="https://i.imgur.com/iuoXchN.png" group-title="Religious",TV Pai Eterno (720p)
+#EXTINF:-1 tvg-id="live.tv_pai_eterno_720p.br" tvg-logo="https://i.imgur.com/iuoXchN.png" group-title="Canais Abertos",TV Pai Eterno (720p)
 http://186.219.52.187/pai_eterno/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_sao_raimundo_268p.br" tvg-logo="https://i.imgur.com/f34CQIG.png" group-title="General",TV Sao Raimundo (268p)
+#EXTINF:-1 tvg-id="live.tv_sao_raimundo_268p.br" tvg-logo="https://i.imgur.com/f34CQIG.png" group-title="Canais Abertos",TV Sao Raimundo (268p)
 https://stmv1.voxtvhd.com.br/9030/9030/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_series_480p.br" tvg-logo="https://i.imgur.com/Ff5mj0o.png" group-title="Series",TV Series (480p)
+#EXTINF:-1 tvg-id="live.tv_series_480p.br" tvg-logo="https://i.imgur.com/Ff5mj0o.png" group-title="Canais Abertos",TV Series (480p)
 https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_terceiro_anjo_360p.br" tvg-logo="https://i.imgur.com/PExKWNv.png" group-title="Religious",TV Terceiro Anjo (360p)
+#EXTINF:-1 tvg-id="live.tv_terceiro_anjo_360p.br" tvg-logo="https://i.imgur.com/PExKWNv.png" group-title="Canais Abertos",TV Terceiro Anjo (360p)
 https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_zoom_720p.br" tvg-logo="https://i.imgur.com/jCGrjf5.png" group-title="Entertainment;News",TV Zoom (720p)
+#EXTINF:-1 tvg-id="live.tv_zoom_720p.br" tvg-logo="https://i.imgur.com/jCGrjf5.png" group-title="Canais Abertos",TV Zoom (720p)
 https://cdn.jmvstream.com/w/LVW-9730/LVW9730_LmUwslM8jt/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_pet.br" tvg-logo="https://www.tvmaispet.com.br/images/tvpet-logo.png" group-title="Entertainment",TV+Pet
+#EXTINF:-1 tvg-id="live.tv_pet.br" tvg-logo="https://www.tvmaispet.com.br/images/tvpet-logo.png" group-title="Canais Abertos",TV+Pet
 https://stmv5.samcast.com.br/tvmaispet6354/tvmaispet6354/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tvlatinasat_720p.br" tvg-logo="https://latinasat.com.br/logo.png" group-title="General",TVLatinaSat (720p)
+#EXTINF:-1 tvg-id="live.tvlatinasat_720p.br" tvg-logo="https://latinasat.com.br/logo.png" group-title="Canais Abertos",TVLatinaSat (720p)
 https://www.latinasat.com.br/hls/live/stream/index.m3u8
-#EXTINF:-1 tvg-id="Woohoo.br" tvg-logo="https://i.imgur.com/me622pa.png" group-title="Undefined",WooHoo (720p)
+#EXTINF:-1 tvg-id="Woohoo.br" tvg-logo="https://i.imgur.com/me622pa.png" group-title="Canais Abertos",WooHoo (720p)
 http://170.83.16.50/WOOHOO/index.m3u8
 #EXTINF:-1 tvg-id="62c5d32e2c48f9000715b6e9" tvg-logo="https://images.pluto.tv/channels/62c5d32e2c48f9000715b6e9/colorLogoPNG.png" group-title="Pluto TV",Runtime
 #KODIPROP:inputstream=inputstream.adaptive
@@ -803,21 +803,21 @@ https://jmp2.uk/plu-6495c7ad115d060008bf6df0.m3u8
 #EXTINF:-1 tvg-id="live.a_aventureira.br" tvg-logo="https://images.pluto.tv/channels/656e28dd57fe4a0008819c3d/colorLogoPNG.png" group-title="Pluto TV",Dora, A Aventureira
 #KODIPROP:inputstream=inputstream.adaptive
 https://jmp2.uk/plu-656e28dd57fe4a0008819c3d.m3u8
-#EXTINF:-1 tvg-id="live.1001_noites_480p.br" tvg-logo="https://i.imgur.com/dWA9y2J.png" group-title="Shop",1001 Noites (480p)
+#EXTINF:-1 tvg-id="live.1001_noites_480p.br" tvg-logo="https://i.imgur.com/dWA9y2J.png" group-title="Canais Abertos",1001 Noites (480p)
 https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8
-#EXTINF:-1 tvg-id="live.canal_fdr_1080p.br" tvg-logo="https://i.imgur.com/7SE4CkE.png" group-title="Education;General",Canal FDR (1080p)
+#EXTINF:-1 tvg-id="live.canal_fdr_1080p.br" tvg-logo="https://i.imgur.com/7SE4CkE.png" group-title="Canais Abertos",Canal FDR (1080p)
 https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8
-#EXTINF:-1 tvg-id="live.geekdot_720p.br" tvg-logo="https://i.imgur.com/jML1u4O.png" group-title="Animation",Geekdot (720p)
+#EXTINF:-1 tvg-id="live.geekdot_720p.br" tvg-logo="https://i.imgur.com/jML1u4O.png" group-title="Canais Abertos",Geekdot (720p)
 https://stream.ichibantv.com:3764/hybrid/play.m3u8
-#EXTINF:-1 tvg-id="live.kpoptv_play_720p.br" tvg-logo="https://i.imgur.com/Tf0vweF.png" group-title="Music",KpopTV Play (720p)
+#EXTINF:-1 tvg-id="live.kpoptv_play_720p.br" tvg-logo="https://i.imgur.com/Tf0vweF.png" group-title="Canais Abertos",KpopTV Play (720p)
 https://live.kpoptv.top/cdn/index.m3u8
-#EXTINF:-1 tvg-id="live.plena_tv_720p.br" tvg-logo="https://i.imgur.com/lH4RT7b.png" group-title="News",Plena TV (720p)
+#EXTINF:-1 tvg-id="live.plena_tv_720p.br" tvg-logo="https://i.imgur.com/lH4RT7b.png" group-title="Canais Abertos",Plena TV (720p)
 https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8
-#EXTINF:-1 tvg-id="live.rede_ngt_1080p.br" tvg-logo="https://i.imgur.com/ZFN1R4B.png" group-title="Entertainment",Rede NGT (1080p)
+#EXTINF:-1 tvg-id="live.rede_ngt_1080p.br" tvg-logo="https://i.imgur.com/ZFN1R4B.png" group-title="Canais Abertos",Rede NGT (1080p)
 https://isaocorp.cloudecast.com/ngt/index.m3u8
-#EXTINF:-1 tvg-id="live.tv_a_folha_720p.br" tvg-logo="https://i.imgur.com/I7XGMhj.png" group-title="News",TV A Folha (720p)
+#EXTINF:-1 tvg-id="live.tv_a_folha_720p.br" tvg-logo="https://i.imgur.com/I7XGMhj.png" group-title="Canais Abertos",TV A Folha (720p)
 https://video01.logicahost.com.br/tvafolha/tvafolha/playlist.m3u8
-#EXTINF:-1 tvg-id="live.tv_litoral_rn_720p.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3e/TV_LITORAL_RN.jpg" group-title="General",TV Litoral RN (720p)
+#EXTINF:-1 tvg-id="live.tv_litoral_rn_720p.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3e/TV_LITORAL_RN.jpg" group-title="Canais Abertos",TV Litoral RN (720p)
 https://5ad482a77183d.streamlock.net/tvnordesteegmail.com/tvnordesteegmail.com/playlist.m3u8
 #EXTINF:-1 tvg-id="live.mgt_gospel.br" radio="true" tvg-logo="https://www.mgtradio.net/favicon.ico" group-title="Rádios Gospel",MGT GOSPEL
 https://cast.mgtradio.net/radio/8040/aac
