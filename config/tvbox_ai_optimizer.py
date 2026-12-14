@@ -1,29 +1,34 @@
 #!/usr/bin/env python3
 """
-TV Box RK3229 Autonomous Sentinel & Self-Healing Engine (v2)
-Monitors Kodi in real time (byte-accurate log stream + JSON-RPC) and fixes:
-  1. Pluto TV / HLS discontinuity video death (Codec id 27 extradata / TS reader) -> instant reload
-  2. Unexpected EOF / demuxer errors -> automatic reopen (never fights user Stop/Back)
-  3. Audio/Video render stalls (AddPacketsRenderer / OutputPicture / ActiveAE PTS jumps) -> instant reset
-  4. Frozen playback clock (>=12s) -> automatic channel reload
-  5. Hardware VDEC close deadlock (Closing stream player 2) -> clean Kodi restart + auto-resume
-  6. Repeated dead-channel failures (3x in 90s) -> stops loop & triggers auto_heal_channels.py
-  7. System health: Kodi CPU/IO priority, RAM pressure cache drop, Wi-Fi power_save off
-Logs every diagnosis & action to /storage/.cache/tvbox_sentinel.log (auto-rotated).
+TV Box RK3229 Autonomous Sentinel & Self-Healing AI Engine (v3)
+Monitors Kodi + Linux hardware in real time (byte-accurate log stream + JSON-RPC) and fixes:
+  1. Post-NTP EPG Guard: detects no-RTC 2025 boot OR corrupt future timestamps in Epg16.db
+     and auto-recovers 100% EPG coverage without delaying fast boot
+  2. Pluto TV / HLS discontinuity video death (Codec id 27 extradata / TS reader) -> instant reload
+  3. Unexpected EOF / demuxer errors -> automatic reopen (never fights user Stop/Back)
+  4. Audio/Video render stalls & ActiveAE PTS jumps -> instant stream reset
+  5. Frozen playback clock (>=15s, only on streams whose clock actually ticks) -> reload
+  6. Hardware VDEC close deadlock (Closing stream player 2) -> clean Kodi restart + resume
+  7. Repeated dead-channel failures (3x in 90s) -> triggers auto_heal_channels.py --now
+  8. Smart Thermal Governor: caps CPU at 1008 MHz if >=86C, restores 1200 MHz when <76C
+  9. Watchdog for pluto-ad-duck.service, RAM page-cache relief, Kodi priority & Wi-Fi power_save off
 """
 
 import json
 import os
 import re
 import socket
+import sqlite3
 import subprocess
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 KODI_LOG = "/storage/.kodi/temp/kodi.log"
+EPG_DB = "/storage/.kodi/userdata/Database/Epg16.db"
 LAST_FILE = "/storage/.cache/last_channel_id.txt"
 SENTINEL_LOG = "/storage/.cache/tvbox_sentinel.log"
 HEALER_SCRIPT = "/storage/.config/auto_heal_channels.py"
+CPU_MAX_FREQ = "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
 
 POLL_INTERVAL = 3.0
 
@@ -60,6 +65,16 @@ def ensure_wifi_perf():
         pass
 
 
+def ensure_ad_duck_alive():
+    try:
+        res = subprocess.run(["systemctl", "is-active", "pluto-ad-duck.service"], capture_output=True, text=True)
+        if res.stdout.strip() != "active":
+            slog("Watchdog: pluto-ad-duck.service inativo -> reiniciando")
+            subprocess.run(["systemctl", "restart", "pluto-ad-duck.service"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+
 def get_mem_avail_mb():
     try:
         with open("/proc/meminfo", "r", encoding="utf-8") as f:
@@ -77,6 +92,14 @@ def get_cpu_temp_c():
             return int(f.read().strip()) // 1000
     except Exception:
         return 0
+
+
+def set_cpu_max_freq(khz):
+    try:
+        with open(CPU_MAX_FREQ, "w", encoding="utf-8") as f:
+            f.write(f"{khz}\n")
+    except Exception:
+        pass
 
 
 def wait_for_internet(max_wait=30):
@@ -162,7 +185,6 @@ class LogStreamWatcher:
                 return events
             sz = os.path.getsize(self.path)
             if sz < self.pos:
-                # Log rotated / Kodi restarted
                 self.pos = 0
                 self.vdec_closing = False
             if sz == self.pos:
@@ -175,7 +197,6 @@ class LogStreamWatcher:
             self.pos = sz
             chunk = raw.decode("utf-8", "ignore")
 
-            # Track VDEC close deadlock state accurately
             c_pos = chunk.rfind("Closing stream player 2")
             d_pos = chunk.rfind("finished waiting")
             if c_pos >= 0 and c_pos > d_pos:
@@ -184,15 +205,12 @@ class LogStreamWatcher:
                 self.vdec_closing = False
             events["vdec_stuck"] = self.vdec_closing
 
-            # 1. Pluto/HLS discontinuity video codec death
             if (
                 "Codec id 27 require extradata" in chunk
                 or "Cannot initialize TS sample reader" in chunk
-                or "Stream disabled." in chunk
             ):
                 events["codec_death"] = True
 
-            # 2. Unexpected EOF or demuxer/HTTP failure
             if (
                 "Process - eof reading from demuxer" in chunk
                 or "OpenDemuxStream - Error creating demuxer" in chunk
@@ -200,12 +218,10 @@ class LogStreamWatcher:
             ):
                 events["eof_crash"] = True
 
-            # 3. Massive audio PTS desync (>10s repeated >=3x)
             errs = [abs(float(x)) for x in re.findall(r"large audio sync error:\s*(-?[0-9.]+)", chunk)]
             if sum(1 for e in errs if e > 10000.0) >= 3:
                 events["pts_jump"] = True
 
-            # 4. Audio/Video renderer timeouts repeated in a single window
             stall_hits = (
                 chunk.count("AddPacketsRenderer - timeout")
                 + chunk.count("OutputPicture - timeout waiting for buffer")
@@ -217,8 +233,26 @@ class LogStreamWatcher:
         return events
 
 
+def sanitize_future_epg_scan():
+    """Remove any corrupt future timestamps (> tomorrow) from Epg16.db lastepgscan."""
+    try:
+        if not os.path.exists(EPG_DB):
+            return 0
+        cutoff = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S")
+        con = sqlite3.connect(EPG_DB, timeout=5)
+        n = con.execute("DELETE FROM lastepgscan WHERE sLastScan > ?", (cutoff,)).rowcount
+        if n > 0:
+            con.commit()
+        con.close()
+        if n > 0:
+            slog(f"EPG Guard: limpos {n} registros futuros corrompidos em lastepgscan")
+        return n
+    except Exception:
+        return 0
+
+
 def ensure_epg_after_ntp(rpc):
-    """If Kodi loaded EPG before NTP synced (clock stuck in 2025 -> 0 entries), reload pvr.iptvsimple once NTP is ready."""
+    """Ensure EPG is populated once NTP clock syncs (fixes no-RTC 2025 boot & corrupt scan dates)."""
     for _ in range(25):
         if datetime.now().year >= 2026:
             break
@@ -226,12 +260,13 @@ def ensure_epg_after_ntp(rpc):
     if datetime.now().year < 2026:
         return
     try:
+        cleaned = sanitize_future_epg_scan()
         chans = rpc.call("PVR.GetChannels", {"channelgroupid": "alltv", "properties": ["broadcastnow"]}).get("result", {}).get("channels", [])
         if not chans:
             return
         with_epg = sum(1 for c in chans[:30] if c.get("broadcastnow", {}).get("title"))
-        if with_epg < 5:
-            slog(f"EPG vazio apos NTP ({with_epg}/30) -> recarregando pvr.iptvsimple para importar grade completa")
+        if with_epg < 5 or cleaned > 0:
+            slog(f"EPG Guard: grade vazia ({with_epg}/30) apos NTP -> recarregando pvr.iptvsimple")
             rpc.call("Addons.SetAddonEnabled", {"addonid": "pvr.iptvsimple", "enabled": False})
             time.sleep(1.5)
             rpc.call("Addons.SetAddonEnabled", {"addonid": "pvr.iptvsimple", "enabled": True})
@@ -271,9 +306,9 @@ def auto_resume_last_channel(rpc):
 def trigger_channel_healer():
     if os.path.exists(HEALER_SCRIPT):
         try:
-            slog("Canal falhando repetidamente -> disparando auto_heal_channels.py em segundo plano")
+            slog("Canal falhando repetidamente -> disparando auto_heal_channels.py --now")
             subprocess.Popen(
-                ["/usr/bin/python3", HEALER_SCRIPT],
+                ["/usr/bin/python3", HEALER_SCRIPT, "--now"],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
@@ -286,7 +321,7 @@ def main():
     boost_kodi()
     ensure_wifi_perf()
     rpc = KodiRPC()
-    slog("=== Sentinel v2 iniciado ===")
+    slog("=== Sentinel v3 (IA Autonoma) iniciado ===")
     auto_resume_last_channel(rpc)
 
     watcher = LogStreamWatcher(KODI_LOG)
@@ -300,6 +335,7 @@ def main():
     was_playing_cid = None
     play_started_at = 0.0
     recent_recoveries = []
+    thermal_capped = False
     tick = 0
 
     while True:
@@ -314,7 +350,7 @@ def main():
             if ev["vdec_stuck"]:
                 vdec_stuck_ticks += 1
                 if vdec_stuck_ticks >= 4 and (now_t - last_recover) > 45:
-                    slog("CRITICO: VDEC travado no Close (Closing stream player 2) -> reiniciando Kodi")
+                    slog("CRITICO: VDEC travado no Close -> reiniciando Kodi")
                     subprocess.run(["systemctl", "restart", "kodi"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     vdec_stuck_ticks = 0
                     last_recover = time.time()
@@ -330,7 +366,6 @@ def main():
             vid = next((p["playerid"] for p in players if p.get("type") == "video"), None)
 
             if vid is None:
-                # B. Unexpected close while watching a channel (EOF / demuxer / codec death)
                 if was_playing_cid and (ev["eof_crash"] or ev["codec_death"]) and (now_t - last_recover) > 10:
                     recent_recoveries = [t for t in recent_recoveries if (now_t - t) < 90]
                     if len(recent_recoveries) < 3:
@@ -372,7 +407,6 @@ def main():
                         last_time_key = t_key
                         stuck_ticks = 0
                     elif t_key != last_time_key:
-                        # Clock genuinely moved -> freeze detection is valid for this stream
                         if t_key != (0, 0, 0):
                             clock_ever_moved = True
                         last_time_key = t_key
@@ -382,7 +416,6 @@ def main():
                 else:
                     last_time_key, clock_ever_moved, stuck_ticks = None, False, 0
 
-                # Ignore transient buffering noise during the first 12s after opening a channel
                 grace_over = (now_t - play_started_at) > 12.0
 
                 reason = None
@@ -416,21 +449,30 @@ def main():
         except Exception:
             rpc.close()
 
-        # System health maintenance every ~60s
+        # System health, thermal guard & watchdog every ~30s
+        if tick % 10 == 0:
+            temp = get_cpu_temp_c()
+            if temp >= 86 and not thermal_capped:
+                set_cpu_max_freq(1008000)
+                thermal_capped = True
+                slog(f"Termico inteligente: {temp}C -> limitando teto CPU para 1008 MHz")
+            elif temp <= 76 and thermal_capped:
+                set_cpu_max_freq(1200000)
+                thermal_capped = False
+                slog(f"Termico inteligente: {temp}C -> liberando teto CPU para 1200 MHz")
+
         if tick % 20 == 0:
             boost_kodi()
             ensure_wifi_perf()
+            ensure_ad_duck_alive()
             mem = get_mem_avail_mb()
-            if mem < 90:
+            if mem < 100:
                 slog(f"RAM baixa ({mem} MB) -> limpando page cache")
                 try:
                     with open("/proc/sys/vm/drop_caches", "w", encoding="utf-8") as f:
                         f.write("1\n")
                 except Exception:
                     pass
-            temp = get_cpu_temp_c()
-            if temp >= 88:
-                slog(f"ALERTA TERMICO: CPU em {temp}C")
 
 
 if __name__ == "__main__":
