@@ -1,0 +1,9 @@
+[Unit]
+Description=Auto-Heal Broken IPTV Channels
+After=network-online.target kodi.service
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/usr/bin/python3 /storage/.config/auto_heal_channels.py
