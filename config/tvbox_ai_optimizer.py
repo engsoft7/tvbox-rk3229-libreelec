@@ -335,7 +335,7 @@ def main():
     was_playing_cid = None
     play_started_at = 0.0
     recent_recoveries = []
-    thermal_capped = False
+    thermal_tier = 0  # 0=1200MHz, 1=1008MHz, 2=816MHz
     tick = 0
 
     while True:
@@ -449,16 +449,24 @@ def main():
         except Exception:
             rpc.close()
 
-        # System health, thermal guard & watchdog every ~30s
+        # System health, 2-tier thermal guard & watchdog every ~30s
         if tick % 10 == 0:
             temp = get_cpu_temp_c()
-            if temp >= 86 and not thermal_capped:
+            if temp >= 90 and thermal_tier < 2:
+                set_cpu_max_freq(816000)
+                thermal_tier = 2
+                slog(f"Termico inteligente (nivel 2): {temp}C -> limitando teto CPU para 816 MHz")
+            elif temp >= 86 and thermal_tier < 1:
                 set_cpu_max_freq(1008000)
-                thermal_capped = True
-                slog(f"Termico inteligente: {temp}C -> limitando teto CPU para 1008 MHz")
-            elif temp <= 76 and thermal_capped:
+                thermal_tier = 1
+                slog(f"Termico inteligente (nivel 1): {temp}C -> limitando teto CPU para 1008 MHz")
+            elif temp <= 81 and thermal_tier == 2:
+                set_cpu_max_freq(1008000)
+                thermal_tier = 1
+                slog(f"Termico inteligente: {temp}C -> subindo teto CPU para 1008 MHz")
+            elif temp <= 76 and thermal_tier > 0:
                 set_cpu_max_freq(1200000)
-                thermal_capped = False
+                thermal_tier = 0
                 slog(f"Termico inteligente: {temp}C -> liberando teto CPU para 1200 MHz")
 
         if tick % 20 == 0:
