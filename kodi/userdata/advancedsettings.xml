@@ -7,7 +7,7 @@
   <fanartres>720</fanartres>
   <gui>
     <algorithmdirtyregions>3</algorithmdirtyregions>
-    <nofliptimeout>0</nofliptimeout>
+    <nofliptimeout>1000</nofliptimeout>
     <smartredraw>true</smartredraw>
   </gui>
   <network>
